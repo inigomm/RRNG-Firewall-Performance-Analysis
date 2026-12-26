@@ -68,13 +68,9 @@ Para cada escenario se evalúan y contrastan cuatro métricas fundamentales:
 ### Estructura del repositorio
 
 ```text
-.
-├── docs/
-│   ├── 01_fundamentos_y_decisiones.md   # Análisis técnico, ecuaciones, auditoría y riesgos
-│   └── 02_plan_de_trabajo_operativo.md  # Hoja de ruta, tests unitarios (T1-T4) y entregables
+
 ├── mathematica/                         # Scripts .wl del solver CTMC y generación de gráficas
 ├── omnetpp/                             # Proyecto OMNeT++ (.ned, .msg, .cc/.h, omnetpp.ini)
-├── scripts/                             # Scripts de exportación de .sca a .csv (opp_scavetool)
 ├── results/                             # Datos .csv procesados y resultados de simulación
 └── README.md                            # Este documento
 ```
@@ -91,10 +87,7 @@ El proyecto sigue una estrategia incremental por **anillos cerrados**:
 
 ---
 
-## 📖 Documentación detallada
 
-* 📘 **[Fundamentos, Análisis Técnico y Toma de Decisiones](docs/01_fundamentos_y_decisiones.md):** Contexto, decisiones de diseño (`FirewallEngine`, distribución Erlang), formulación matemática completa, auditoría crítica de hipótesis y gestión de riesgos.
-* 📗 **[Plan de Trabajo Operativo](docs/02_plan_de_trabajo_operativo.md):** Arquitectura detallada, contrato de exportación `.csv`, batería de pruebas unitarias obligatorias y criterios de aceptación por fase.
 
 ---
 
