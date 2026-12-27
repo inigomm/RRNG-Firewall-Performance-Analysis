@@ -68,10 +68,11 @@ Para cada escenario se evalúan y contrastan cuatro métricas fundamentales:
 ### Estructura del repositorio
 
 ```text
-
-├── mathematica/                         # Scripts .wl del solver CTMC y generación de gráficas
-├── omnetpp/                             # Proyecto OMNeT++ (.ned, .msg, .cc/.h, omnetpp.ini)
-├── results/                             # Datos .csv procesados y resultados de simulación
+.
+├── mathematica/                         # Cuadernos .nb del solver CTMC, tests y gráficas comparativas
+├── omnetpp/                             # Proyecto OMNeT++ (.ned, .msg, .cc/.h, omnetpp.ini, export_results.sh)
+├── results/                             # Salidas limpias: datos/ (.csv), figuras/ (.png/.pdf), informes/ (.md)
+├── .gitignore                           # Exclusión de binarios, omnetpp/results/*.sca/*.vec y temporales
 └── README.md                            # Este documento
 ```
 
@@ -84,10 +85,6 @@ El proyecto sigue una estrategia incremental por **anillos cerrados**:
 - [ ] **Anillo 1 (MVP):** Implementación estable del Algoritmo 1 en Mathematica, simulador DES en OMNeT++ verificado con tests límite ($M/M/1/K$, $M/G/1$ y equivalencia Erlang) y replicación exacta de las Figuras 6 y 7 del artículo.
 - [ ] **Anillo 2 (Diferenciación analítica):** Estudio de sensibilidad ($K, \mu, r$) y auditoría experimental del error de varianza en la aproximación multiflujo $\bar{M}$.
 - [ ] **Anillo 3 (Extensión):** Análisis de tráfico a ráfagas (*bursty*) no markoviano o evaluación de mitigación mediante reordenamiento dinámico de reglas.
-
----
-
-
 
 ---
 

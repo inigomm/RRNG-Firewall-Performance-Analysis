@@ -1,0 +1,35 @@
+# OMNeT++ build artifacts and raw simulation outputs
+omnetpp/out/
+omnetpp/results/
+omnetpp/Makefile
+omnetpp/*_m.cc
+omnetpp/*_m.h
+*.o
+*.d
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+*.sca
+*.vec
+*.vci
+*.elog
+*.out
+
+# Wolfram Mathematica temporary/cache files
+*.nb~
+*.wl~
+*.mx
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+README.md
