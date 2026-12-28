@@ -3,17 +3,17 @@
 (*** Wolfram Notebook File ***)
 (* http://www.wolfram.com/nb *)
 
-(* CreatedBy='Mathematica 13.3' *)
+(* CreatedBy='Wolfram 15.0' *)
 
 (*CacheID: 234*)
 (* Internal cache information:
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
-NotebookDataPosition[       158,          7]
-NotebookDataLength[     61432,       1567]
-NotebookOptionsPosition[     58893,       1515]
-NotebookOutlinePosition[     59496,       1535]
-CellTagsIndexPosition[     59453,       1532]
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     68362,       1729]
+NotebookOptionsPosition[     66210,       1688]
+NotebookOutlinePosition[     66835,       1708]
+CellTagsIndexPosition[     66792,       1705]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -24,8 +24,6 @@ Cell["1. Inicializaci\[OAcute]n, rutas y par\[AAcute]metros base", "Title",
  CellChangeTimes->{
   4.007303082450221*^9},ExpressionUUID->"9887379b-7f82-4554-9d71-\
 5ea3bcbaf3ba"],
-
-Cell[CellGroupData[{
 
 Cell[BoxData[{
  RowBox[{
@@ -38,39 +36,39 @@ Cell[BoxData[{
   RowBox[{"(*", 
    RowBox[{
    "Rutas", " ", "a", " ", "la", " ", "ra\[IAcute]z", " ", "del", " ", 
-    "repositorio"}], "*)"}], "\[IndentingNewLine]", 
+    "repositorio"}], "*)"}], "\n", 
   RowBox[{"(*", 
    RowBox[{
    "Para", " ", "que", " ", "se", " ", "adapte", " ", "a", " ", "la", " ", 
-    "ruta", " ", "de", " ", "la", " ", "carpeta", " ", "donde", " ", "este", 
-    " ", "clonado", " ", "el", " ", "repositorio"}], "*)"}]}], "\n", 
+    "ruta", " ", "de", " ", "la", " ", "carpeta", " ", "donde", " ", "este", " ",
+     "clonado", " ", "el", " ", "repositorio"}], "*)"}]}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"dirDatos", "=", 
    RowBox[{"FileNameJoin", "[", 
     RowBox[{"{", 
      RowBox[{
-      RowBox[{"ParentDirectory", "[", "]"}], ",", "\"\<results\>\"", ",", 
-      "\"\<datos\>\""}], "}"}], "]"}]}], ";"}], "\n", 
+      RowBox[{"ParentDirectory", "[", "]"}], ",", "\"\<results\>\"", 
+      ",", "\"\<datos\>\""}], "}"}], "]"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"dirFiguras", "=", 
    RowBox[{"FileNameJoin", "[", 
     RowBox[{"{", 
      RowBox[{
-      RowBox[{"ParentDirectory", "[", "]"}], ",", "\"\<results\>\"", ",", 
-      "\"\<figuras\>\""}], "}"}], "]"}]}], ";"}], "\n", 
+      RowBox[{"ParentDirectory", "[", "]"}], ",", "\"\<results\>\"", 
+      ",", "\"\<figuras\>\""}], "}"}], "]"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"dirInformes", "=", 
     RowBox[{"FileNameJoin", "[", 
      RowBox[{"{", 
       RowBox[{
-       RowBox[{"ParentDirectory", "[", "]"}], ",", "\"\<results\>\"", ",", 
-       "\"\<informes\>\""}], "}"}], "]"}]}], ";"}], "\n", 
-  "\[IndentingNewLine]", 
+       RowBox[{"ParentDirectory", "[", "]"}], ",", "\"\<results\>\"", 
+       ",", "\"\<informes\>\""}], "}"}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
   RowBox[{"(*", 
    RowBox[{"Crear", " ", "subcarpetas", " ", "de", " ", 
     RowBox[{"results", "/", "si"}], " ", "a\[UAcute]n", " ", "no", " ", 
-    "existen"}], "*)"}]}], "\[IndentingNewLine]", 
+    "existen"}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"Map", "[", 
@@ -83,13 +81,13 @@ Cell[BoxData[{
         RowBox[{"CreateDirectory", "[", "#", "]"}]}], "]"}], "&"}], ",", 
      RowBox[{"{", 
       RowBox[{"dirDatos", ",", "dirFiguras", ",", "dirInformes"}], "}"}]}], 
-    "]"}], ";"}], "\n", "\[IndentingNewLine]", 
+    "]"}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
   RowBox[{"(*", 
    RowBox[{"Par\[AAcute]metros", " ", "base", " ", "del", " ", "Paper", " ", 
     RowBox[{"(", 
      RowBox[{
       RowBox[{"paquetes", "/", "segundo"}], " ", "y", " ", "segundos"}], 
-     ")"}]}], "*)"}]}], "\[IndentingNewLine]", 
+     ")"}]}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"kBase", "=", "512"}], ";"}], "\n", 
  RowBox[{
@@ -115,10 +113,9 @@ Cell[BoxData[{
   RowBox[{"(*", 
    RowBox[{
     RowBox[{"1", "/", "r"}], "=", 
-    RowBox[{"0.05", " ", "us"}]}], "*)"}], "\n", 
+    RowBox[{"0.05", " ", "us"}]}], "*)"}], "\[IndentingNewLine]", 
   RowBox[{"(*", 
-   RowBox[{"Tasas", " ", "medias", " ", "de", " ", "servicio"}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+   RowBox[{"Tasas", " ", "medias", " ", "de", " ", "servicio"}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"muBase", "=", 
@@ -131,7 +128,7 @@ Cell[BoxData[{
    RowBox[{"rBase", "=", 
     RowBox[{"1", "/", "tiempoRegla"}]}], ";"}], "               ", 
   RowBox[{"(*", 
-   RowBox[{"20000000", " ", "pps"}], "*)"}], "\[IndentingNewLine]"}], "\n", 
+   RowBox[{"20000000", " ", "pps"}], "*)"}], "\n"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{
    RowBox[{"lambdaNormalBase", "=", "10000"}], ";"}], "            ", 
@@ -147,12 +144,12 @@ Cell[BoxData[{
    RowBox[{"reglasAtaqueBase", "=", 
     RowBox[{"{", 
      RowBox[{"1000", ",", "5000", ",", "10000"}], "}"}]}], ";"}], 
-  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", "\n", 
   RowBox[{"(*", 
    RowBox[{
    "Comprobaci\[OAcute]n", " ", "r\[AAcute]pida", " ", "de", " ", "unidades", 
-    " ", "y", " ", "saturaci\[OAcute]n", " ", "te\[OAcute]rica", " ", "en", 
-    " ", "Regla", " ", "5000"}], "*)"}]}], "\n", 
+    " ", "y", " ", "saturaci\[OAcute]n", " ", "te\[OAcute]rica", " ", "en", " ",
+     "Regla", " ", "5000"}], "*)"}]}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"xBar5000", "=", 
    RowBox[{
@@ -160,22 +157,20 @@ Cell[BoxData[{
     RowBox[{"5000", "/", "rBase"}]}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"Print", "[", 
-   RowBox[{"\"\<Directorio datos: \>\"", ",", "dirDatos"}], "]"}], 
-  ";"}], "\n", 
+   RowBox[{"\"\<Directorio datos: \>\"", ",", "dirDatos"}], "]"}], ";"}], "\n", 
  RowBox[{
   RowBox[{"Print", "[", 
    RowBox[{"\"\<muBase (Kpps) = \>\"", ",", 
     RowBox[{"N", "[", 
      RowBox[{
-      RowBox[{"muBase", "/", "1000"}], ",", "6"}], "]"}], ",", 
-    "\"\< | rBase (Kpps) = \>\"", ",", 
+      RowBox[{"muBase", "/", "1000"}], ",", "6"}], "]"}], 
+    ",", "\"\< | rBase (Kpps) = \>\"", ",", 
     RowBox[{"N", "[", 
      RowBox[{
       RowBox[{"rBase", "/", "1000"}], ",", "6"}], "]"}]}], "]"}], ";"}], "\n", 
  RowBox[{
   RowBox[{"Print", "[", 
-   RowBox[{
-   "\"\<Saturaci\[OAcute]n te\[OAcute]rica flujo \[UAcute]nico M=5000 \
+   RowBox[{"\"\<Saturaci\[OAcute]n te\[OAcute]rica flujo \[UAcute]nico M=5000 \
 (1/Xbar) = \>\"", ",", 
     RowBox[{"N", "[", 
      RowBox[{
@@ -187,59 +182,7 @@ Cell[BoxData[{
   4.00730313592737*^9, {4.007303231945038*^9, 4.0073032552968235`*^9}, {
    4.007303425088678*^9, 4.007303462664019*^9}, {4.007303558099521*^9, 
    4.0073036032740135`*^9}},
- CellLabel->"In[41]:=",ExpressionUUID->"5c05fd8b-daf6-4461-9352-ac9daf0e5912"],
-
-Cell[CellGroupData[{
-
-Cell[BoxData[
- InterpretationBox[
-  RowBox[{"\<\"Directorio datos: \"\>", 
-   "\[InvisibleSpace]", \
-"\<\"C:\\\\Users\\\\inigo\\\\Desktop\\\\RRNG\\\\ProyectoFinalLabo\\\\RRNG-\
-Firewall-Performance-Analysis\\\\results\\\\datos\"\>"}],
-  SequenceForm[
-  "Directorio datos: ", 
-   "C:\\Users\\inigo\\Desktop\\RRNG\\ProyectoFinalLabo\\RRNG-Firewall-\
-Performance-Analysis\\results\\datos"],
-  Editable->False]], "Print",
- CellChangeTimes->{4.0073031576025047`*^9, 4.0073036395338635`*^9, 
-  4.007350993075263*^9, 4.007361080668069*^9, 4.007361543956669*^9},
- CellLabel->
-  "Durante la evaluaci\[OAcute]n de \
-In[41]:=",ExpressionUUID->"f4b2fff2-4f46-49c6-9674-493aa410270b"],
-
-Cell[BoxData[
- InterpretationBox[
-  RowBox[{"\<\"muBase (Kpps) = \"\>", "\[InvisibleSpace]", 
-   "377.358490566037735849`6.", 
-   "\[InvisibleSpace]", "\<\" | rBase (Kpps) = \"\>", "\[InvisibleSpace]", 
-   "20000.`6."}],
-  SequenceForm[
-  "muBase (Kpps) = ", 377.358490566037735849`6., " | rBase (Kpps) = ", 
-   20000.`6.],
-  Editable->False]], "Print",
- CellChangeTimes->{4.0073031576025047`*^9, 4.0073036395338635`*^9, 
-  4.007350993075263*^9, 4.007361080668069*^9, 4.0073615439606686`*^9},
- CellLabel->
-  "Durante la evaluaci\[OAcute]n de \
-In[41]:=",ExpressionUUID->"b76456d6-1b99-4a5f-afc3-406c6f15a2c3"],
-
-Cell[BoxData[
- InterpretationBox[
-  RowBox[{"\<\"Saturaci\[OAcute]n te\[OAcute]rica flujo \[UAcute]nico M=5000 \
-(1/Xbar) = \"\>", "\[InvisibleSpace]", "3.958044725905402731`6.", 
-   "\[InvisibleSpace]", "\<\" Kpps\"\>"}],
-  SequenceForm[
-  "Saturaci\[OAcute]n te\[OAcute]rica flujo \[UAcute]nico M=5000 (1/Xbar) = ",
-    3.958044725905402731`6., " Kpps"],
-  Editable->False]], "Print",
- CellChangeTimes->{4.0073031576025047`*^9, 4.0073036395338635`*^9, 
-  4.007350993075263*^9, 4.007361080668069*^9, 4.0073615439681873`*^9},
- CellLabel->
-  "Durante la evaluaci\[OAcute]n de \
-In[41]:=",ExpressionUUID->"8975de47-b48d-46ac-a182-975b6303c853"]
-}, Open  ]]
-}, Open  ]]
+ CellLabel->"In[19]:=",ExpressionUUID->"5c05fd8b-daf6-4461-9352-ac9daf0e5912"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -427,8 +370,8 @@ Cell[BoxData[
       ",", "\[IndentingNewLine]", "\[IndentingNewLine]", 
      RowBox[{"(*", 
       RowBox[{
-      "1.", " ", "Convertir", " ", "entradas", " ", "a", " ", "fracciones", 
-       " ", "exactas", " ", "con", " ", "rationalize"}], "*)"}], 
+      "1.", " ", "Convertir", " ", "entradas", " ", "a", " ", "fracciones", " ",
+        "exactas", " ", "con", " ", "rationalize"}], "*)"}], 
      "\[IndentingNewLine]", 
      RowBox[{
       RowBox[{"lambdaEx", "=", 
@@ -475,9 +418,9 @@ Cell[BoxData[
                    RowBox[{"Max", "[", 
                     RowBox[{"rhoEx", ",", 
                     RowBox[{"10", "^", 
-                    RowBox[{"-", "6"}]}]}], "]"}], "]"}], "]"}]}]}], "]"}], 
-              "*", "1.35"}], "]"}], "+", "250"}]}], "]"}], ",", 
-         "precManual"}], "]"}]}], ";", "\[IndentingNewLine]", 
+                    RowBox[{"-", "6"}]}]}], "]"}], "]"}], "]"}]}]}], "]"}], "*",
+               "1.35"}], "]"}], "+", "250"}]}], "]"}], ",", "precManual"}], 
+        "]"}]}], ";", "\[IndentingNewLine]", 
       RowBox[{"lambda", "=", 
        RowBox[{"SetPrecision", "[", 
         RowBox[{"lambdaEx", ",", "prec"}], "]"}]}], ";", 
@@ -537,8 +480,8 @@ Cell[BoxData[
               RowBox[{"1", "-", 
                RowBox[{"rho", "^", 
                 RowBox[{"(", 
-                 RowBox[{"kIn", "+", "1"}], ")"}]}]}], ")"}]}]}], "]"}]}], 
-         ";", "\[IndentingNewLine]", 
+                 RowBox[{"kIn", "+", "1"}], ")"}]}]}], ")"}]}]}], "]"}]}], ";",
+          "\[IndentingNewLine]", 
          RowBox[{"pLoss17", "=", 
           RowBox[{"p0", "*", 
            RowBox[{"rho", "^", "kIn"}]}]}], ";", "\[IndentingNewLine]", 
@@ -614,8 +557,7 @@ Cell[BoxData[
             RowBox[{"\"\<precP0\>\"", "->", 
              RowBox[{"N", "[", 
               RowBox[{
-               RowBox[{"Precision", "[", "p0", "]"}], ",", "5"}], "]"}]}], 
-            ",", 
+               RowBox[{"Precision", "[", "p0", "]"}], ",", "5"}], "]"}]}], ",", 
             RowBox[{"\"\<valido\>\"", "->", "True"}]}], "|>"}], "]"}]}]}], 
        "]"}], ";", "\[IndentingNewLine]", 
       RowBox[{"(*", 
@@ -883,8 +825,7 @@ Cell[BoxData[
          RowBox[{"N", "[", 
           RowBox[{
            RowBox[{"Abs", "[", 
-            RowBox[{"pLoss16", "-", "pLoss17"}], "]"}], ",", "5"}], "]"}]}], 
-        ",", 
+            RowBox[{"pLoss16", "-", "pLoss17"}], "]"}], ",", "5"}], "]"}]}], ",", 
         RowBox[{"\"\<minVal\>\"", "->", 
          RowBox[{"N", "[", 
           RowBox[{"minVal", ",", "5"}], "]"}]}], ",", 
@@ -913,7 +854,7 @@ Cell[BoxData[
    4.007352638769342*^9, 4.007352663805749*^9}, {4.0073531082928085`*^9, 
    4.0073531167563505`*^9}, {4.0073543064354076`*^9, 4.00735430705844*^9}, {
    4.0073574266527376`*^9, 4.007357480856131*^9}, 4.007357750270587*^9},
- CellLabel->"In[59]:=",ExpressionUUID->"02b366b9-eb0b-47ea-a6f6-6c990280b2e1"],
+ CellLabel->"In[37]:=",ExpressionUUID->"02b366b9-eb0b-47ea-a6f6-6c990280b2e1"],
 
 Cell["\<\
 
@@ -924,8 +865,6 @@ Prueba sin ataque:
   4.0073567725336266`*^9, 
   4.007356774939252*^9}},ExpressionUUID->"f5c6064d-9e0a-4a5d-8f42-\
 baeead336358"],
-
-Cell[CellGroupData[{
 
 Cell[BoxData[
  RowBox[{
@@ -955,11 +894,11 @@ Cell[BoxData[
        RowBox[{"resSoloNormal", "[", "\"\<gamma\>\"", "]"}], "/", "1000"}], 
       ",", "\"\< | CPU (%) = \>\"", ",", 
       RowBox[{"100", "*", 
-       RowBox[{"resSoloNormal", "[", "\"\<Uutil\>\"", "]"}]}], ",", 
-      "\"\< | W (ms) = \>\"", ",", 
+       RowBox[{"resSoloNormal", "[", "\"\<Uutil\>\"", "]"}]}], 
+      ",", "\"\< | W (ms) = \>\"", ",", 
       RowBox[{"1000", "*", 
-       RowBox[{"resSoloNormal", "[", "\"\<W\>\"", "]"}]}], ",", 
-      "\"\< | errPLoss = \>\"", ",", 
+       RowBox[{"resSoloNormal", "[", "\"\<W\>\"", "]"}]}], 
+      ",", "\"\< | errPLoss = \>\"", ",", 
       RowBox[{"resSoloNormal", "[", "\"\<errPLoss\>\"", "]"}]}], "]"}], 
     ";"}]}]}]], "Input",
  CellChangeTimes->{
@@ -969,48 +908,7 @@ Cell[BoxData[
    4.0073570700863123`*^9}, {4.0073572148351407`*^9, 4.00735724407749*^9}, {
    4.007357503120432*^9, 4.0073575066552877`*^9}, {4.0073615144532595`*^9, 
    4.00736152727964*^9}},
- CellLabel->"In[60]:=",ExpressionUUID->"40b82f40-f7a0-4370-ab5a-12f6b538322a"],
-
-Cell[CellGroupData[{
-
-Cell[BoxData["\<\"Flujo unico (4 Kpps, Regla 5000):\"\>"], "Print",
- CellChangeTimes->{
-  4.007351349737632*^9, {4.0073523222215548`*^9, 4.0073523537527466`*^9}, 
-   4.007352410557643*^9, 4.0073537938957415`*^9, 4.007356550886653*^9, 
-   4.0073570852224784`*^9, 4.0073572299348974`*^9, 4.0073572709212694`*^9, 
-   4.0073576553100295`*^9, 4.0073577864013453`*^9, 4.0073610879749727`*^9, {
-   4.007361526850196*^9, 4.007361552273487*^9}},
- CellLabel->
-  "Durante la evaluaci\[OAcute]n de \
-In[60]:=",ExpressionUUID->"ea27ae69-2d0c-4098-89af-bbc01a5111d6"],
-
-Cell[BoxData[
- InterpretationBox[
-  RowBox[{"\<\"   gamma (Kpps) = \"\>", "\[InvisibleSpace]", 
-   "3.95804387808596085924659965793459548422`12.", 
-   "\[InvisibleSpace]", "\<\" | CPU (%) = \"\>", "\[InvisibleSpace]", 
-   "99.99997857984180110886528296107964939451`12.", 
-   "\[InvisibleSpace]", "\<\" | W (ms) = \"\>", "\[InvisibleSpace]", 
-   "117.39639337133711641636562266465531109508`12.", 
-   "\[InvisibleSpace]", "\<\" | errPLoss = \"\>", "\[InvisibleSpace]", 
-   "0``302.5345064833632"}],
-  SequenceForm[
-  "   gamma (Kpps) = ", 3.95804387808596085924659965793459548422`12., 
-   " | CPU (%) = ", 99.99997857984180110886528296107964939451`12., 
-   " | W (ms) = ", 117.39639337133711641636562266465531109508`12., 
-   " | errPLoss = ", 0``302.5345064833632],
-  Editable->False]], "Print",
- CellChangeTimes->{
-  4.007351349737632*^9, {4.0073523222215548`*^9, 4.0073523537527466`*^9}, 
-   4.007352410557643*^9, 4.0073537938957415`*^9, 4.007356550886653*^9, 
-   4.0073570852224784`*^9, 4.0073572299348974`*^9, 4.0073572709212694`*^9, 
-   4.0073576553100295`*^9, 4.0073577864013453`*^9, 4.0073610879749727`*^9, {
-   4.007361526850196*^9, 4.0073615522785387`*^9}},
- CellLabel->
-  "Durante la evaluaci\[OAcute]n de \
-In[60]:=",ExpressionUUID->"75aa5128-cf19-40f1-bcd9-1bffca3e3d63"]
-}, Open  ]]
-}, Open  ]],
+ CellLabel->"In[41]:=",ExpressionUUID->"40b82f40-f7a0-4370-ab5a-12f6b538322a"],
 
 Cell["", "Text",
  CellChangeTimes->{
@@ -1313,8 +1211,6 @@ Cell["Prueba:", "Text",
   4.007361038263839*^9}},ExpressionUUID->"16080984-0299-4b5a-95ae-\
 87b87b1d40fb"],
 
-Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"(*", 
@@ -1432,93 +1328,370 @@ Cell[BoxData[
     ";"}]}]}]], "Input",
  CellChangeTimes->{{4.007361040031991*^9, 4.0073610498143187`*^9}, {
   4.0073612463900723`*^9, 4.0073612479506154`*^9}},
- CellLabel->"In[64]:=",ExpressionUUID->"b3626ab0-41fd-4b0a-ae61-6dc6a5ecca48"],
+ CellLabel->"In[64]:=",ExpressionUUID->"b3626ab0-41fd-4b0a-ae61-6dc6a5ecca48"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["4. Benchmark de tiempos de ejecuci\[OAcute]n (M = 1000, 5000, 10000)", \
+"Title",
+ CellChangeTimes->{
+  4.007475750347744*^9},ExpressionUUID->"152f107c-4c14-6d41-9437-\
+bb4dbbfd3b96"],
+
+Cell["\<\
+Objetivo:
+Medir el tiempo real de c\[AAcute]lculo de SolverCTMC para los tres tama\
+\[NTilde]os de regla de ataque del estudio (M = 1000, 5000 y 10000) con el \
+anillo DMA base (kBase = 512), verificando al mismo tiempo que la soluci\
+\[OAcute]n mantiene estabilidad num\[EAcute]rica antes de lanzar los tests \
+unitarios (02_TestsUnitarios.nb) y los barridos completos de las Figuras 6 y 7.
+
+Tama\[NTilde]o del espacio de estados (S = {(0,0)} \:222a {(k,n) : 1 \
+\[LessEqual] k \[LessEqual] K, 1 \[LessEqual] n \[LessEqual] N}, con N = 1 + \
+M):
+M = 1000 (N = 1001): 512.513 estados.
+M = 5000 (N = 5001): 2.560.513 estados.
+M = 10000 (N = 10001): 5.120.513 estados.
+
+Escenarios evaluados:
+Se mide cada valor de M en reglasAtaqueBase con muBase (1/\[Mu] = 2.65 \
+\[Mu]s), rBase (1/r = 0.05 \[Mu]s) y kBase = 512, probando tres \
+reg\[IAcute]menes de carga ofrecida \[Rho] (subcr\[IAcute]tico \[Rho] = 0.5, \
+saturaci\[OAcute]n exacta \[Rho] = 1 y saturado \[Rho] = 2). Esto es \
+importante porque SolverCTMC ajusta precManual = Automatic seg\[UAcute]n \
+\[Rho]: utiliza al menos 586 d\[IAcute]gitos cuando \[Rho] < 2 (y m\[AAcute]s \
+si \[Rho] es muy bajo) frente a 300 d\[IAcute]gitos cuando \[Rho] \
+\[GreaterEqual] 2, lo que influye directamente en el coste por iteraci\
+\[OAcute]n.
+
+M\[EAcute]tricas nuevas del benchmark (para rho, precUsada, precP0, minVal y \
+errPLoss, ver Secci\[OAcute]n 2):
+tReal (s): tiempo real transcurrido en cada llamada a SolverCTMC (medido con \
+AbsoluteTiming).
+tProm (s) y tMax (s): tiempo medio y m\[AAcute]ximo de las tres cargas \
+evaluadas para cada valor de M.
+Factor vs M=1000: cociente entre el tMax de cada M y el tMax de M = 1000 \
+(comprueba el escalado lineal O(N)).
+OK (valido): confirmaci\[OAcute]n booleana de NumericQ[p0], Precision[p0] \
+\[GreaterEqual] 25, minVal \[GreaterEqual] 0 y errPLoss < 10^-8.
+
+Criterio de decisi\[OAcute]n:
+El coste te\[OAcute]rico de la recurrencia crece como O(K \[CenterDot] N) en \
+tiempo y O(N) en memoria al guardar solo dos filas (filaAnt y filaAct). Con \
+los tiempos medidos estimaremos lo que tardar\[AAcute]n los barridos \
+adaptativos completos de las Figuras 6 y 7; si los tiempos resultan asumibles \
+con OK = True, pasamos directamente al paso 5 y paso 6. Si M = 10000 \
+resultase excesivamente lento, optimizaremos la recurrencia interna o la \
+calibraci\[OAcute]n de prec.\
+\>", "Text",
+ CellChangeTimes->{
+  4.007475770671301*^9, {4.0074763049158344`*^9, 
+   4.0074763117798424`*^9}},ExpressionUUID->"d8d71251-49cc-b24b-b1d1-\
+312a3446eed4"],
 
 Cell[BoxData[
- TagBox[
-  TagBox[GridBox[{
-     {
-      TagBox["\<\"DoS (Kpps)\"\>",
-       HoldForm], 
-      TagBox["\<\"Mbar\"\>",
-       HoldForm], 
-      TagBox["\<\"rho\"\>",
-       HoldForm], 
-      TagBox["\<\"gNorm (Kpps)\"\>",
-       HoldForm], 
-      TagBox["\<\"gDoS (Kpps)\"\>",
-       HoldForm], 
-      TagBox["\<\"gTot (Kpps)\"\>",
-       HoldForm], 
-      TagBox["\<\"pLoss (%)\"\>",
-       HoldForm], 
-      TagBox["\<\"W (ms)\"\>",
-       HoldForm], 
-      TagBox["\<\"CPU Tot (%)\"\>",
-       HoldForm], 
-      TagBox["\<\"CPU Norm Salah (%)\"\>",
-       HoldForm], 
-      TagBox["\<\"CPU Norm Fis (%)\"\>",
-       HoldForm], 
-      TagBox["\<\"OK\"\>",
-       HoldForm]},
-     {"0", "1", "0.027`4.", "10.`4.", "0", "10.`4.", 
-      "6.4764155072746894878927`4.*^-806", "0.0027735611510791367`4.", 
-      "2.7`4.", "2.7`4.", "2.7`4.", "True"},
-     {"2", "835", "0.5328`4.", "10.`4.", "2.`4.", "12.`4.", 
-      "1.88455853358489324`4.*^-253", "0.0698341181506849315`4.", "53.28`4.", 
-      "44.4`4.", "2.7`4.", "True"},
-     {"3.85`", "1391", "0.99997`4.", "9.9903606064147632088`4.", 
-      "3.8462888334696838354`4.", "13.8366494398844470441`4.", 
-      "0.0963939358523679125`4.", "18.4130958564767996454`4.", 
-      "99.9006089559657076586`4.", "72.1304035783145903672`4.", 
-      "2.6973973637319860664`4.", "True"},
-     {"4", "1430", "1.0381`4.", "9.6329833349388305484`4.", 
-      "3.8531933339755322194`4.", "13.4861766689143627678`4.", 
-      "3.6701666506116945157`4.", "36.9776490410409751982`4.", 
-      "99.9999999999999999232`4.", "71.4285714285714285166`4.", 
-      "2.6009055004334842481`4.", "True"},
-     {"10", "2501", "2.554`4.", "3.9154267815191855912`4.", 
-      "3.9154267815191855912`4.", "7.8308535630383711825`4.", 
-      "60.8457321848081440877`4.", "65.3267935795817290342`4.", "100.`4.", 
-      "50.`4.", "1.0571652310101801096`4.", "True"},
-     {"20", "3334", "5.0805`4.", "1.9683102056884164945`4.", 
-      "3.9366204113768329889`4.", "5.9049306170652494833`4.", 
-      "80.3168979431158350556`4.", "86.6736496829589906104`4.", "100.`4.", 
-      "33.3333333333333333333`4.", "0.5314437555358724535`4.", "True"}
-    },
-    GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
-    GridBoxDividers->{
-     "Columns" -> {{False}}, "Rows" -> {False, True, {False}, False}},
-    GridBoxSpacings->{"Columns" -> {
-        Offset[0.27999999999999997`], {
-         Offset[2.0999999999999996`]}, 
-        Offset[0.27999999999999997`]}, "Rows" -> {
-        Offset[0.2], {
-         Offset[0.4]}, 
-        Offset[0.2]}}],
-   {None, OutputFormsDump`HeadedColumns}],
-  Function[BoxForm`e$, 
-   TableForm[
-   BoxForm`e$, 
-    TableHeadings -> {
-     None, {"DoS (Kpps)", "Mbar", "rho", "gNorm (Kpps)", "gDoS (Kpps)", 
-       "gTot (Kpps)", "pLoss (%)", "W (ms)", "CPU Tot (%)", 
-       "CPU Norm Salah (%)", "CPU Norm Fis (%)", "OK"}}]]]], "Print",
- CellChangeTimes->{4.0073610508781023`*^9, 4.007361100103009*^9, 
-  4.007361566301162*^9},
- CellLabel->
-  "Durante la evaluaci\[OAcute]n de \
-In[64]:=",ExpressionUUID->"f33dadb5-933c-41fe-8cc1-c06aa8987cc1"]
-}, Open  ]]
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Calentamiento", " ", "rapido", " ", "para", " ", "no", " ", "sesgar", " ",
+     "la", " ", "primera", " ", "medicion"}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"SolverCTMC", "[", 
+     RowBox[{
+     "lambdaNormalBase", ",", "muBase", ",", "rBase", ",", "10", ",", 
+      "kBase"}], "]"}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Regimenes", " ", "de", " ", "carga", " ", 
+      RowBox[{"ofrecida", ":", "subcritico"}]}], ",", 
+     RowBox[{"saturacion", " ", "exacta", " ", "y", " ", "saturado", " ", 
+      RowBox[{"(", 
+       RowBox[{"en", " ", "SI"}], ")"}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"regimesRho", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"1", "/", "2"}], ",", "1", ",", "2"}], "}"}]}], ";"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Benchmark", " ", "sobre", " ", "reglasAtaqueBase"}], "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"1000", ",", "5000", ",", "10000"}], "}"}], " ", "con", " ", 
+       "kBase"}], "=", "512"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"datosBenchRaw", "=", 
+     RowBox[{"Flatten", "[", 
+      RowBox[{
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"Module", "[", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{
+            "xBarM", ",", "lambdaVal", ",", "nEstados", ",", "tSeg", ",", 
+             "res"}], "}"}], ",", 
+           RowBox[{
+            RowBox[{"xBarM", "=", 
+             RowBox[{
+              RowBox[{"1", "/", "muBase"}], "+", 
+              RowBox[{"mVal", "/", "rBase"}]}]}], ";", "\[IndentingNewLine]", 
+            RowBox[{"lambdaVal", "=", 
+             RowBox[{"rhoObj", "/", "xBarM"}]}], ";", "\[IndentingNewLine]", 
+            RowBox[{"nEstados", "=", 
+             RowBox[{"1", "+", 
+              RowBox[{"kBase", "*", 
+               RowBox[{"(", 
+                RowBox[{"1", "+", "mVal"}], ")"}]}]}]}], ";", 
+            "\[IndentingNewLine]", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"tSeg", ",", "res"}], "}"}], "=", 
+             RowBox[{"AbsoluteTiming", "[", 
+              RowBox[{"SolverCTMC", "[", 
+               RowBox[{
+               "lambdaVal", ",", "muBase", ",", "rBase", ",", "mVal", ",", 
+                "kBase"}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+            RowBox[{"<|", 
+             RowBox[{
+              RowBox[{"\"\<M\>\"", "->", "mVal"}], ",", 
+              RowBox[{"\"\<estados\>\"", "->", "nEstados"}], ",", 
+              RowBox[{"\"\<lambdaKpps\>\"", "->", 
+               RowBox[{"N", "[", 
+                RowBox[{
+                 RowBox[{"lambdaVal", "/", "1000"}], ",", "6"}], "]"}]}], ",", 
+              RowBox[{"\"\<rho\>\"", "->", 
+               RowBox[{"res", "[", "\"\<rho\>\"", "]"}]}], ",", 
+              RowBox[{"\"\<tSeg\>\"", "->", "tSeg"}], ",", 
+              RowBox[{"\"\<precUsada\>\"", "->", 
+               RowBox[{"res", "[", "\"\<precUsada\>\"", "]"}]}], ",", 
+              RowBox[{"\"\<precP0\>\"", "->", 
+               RowBox[{"res", "[", "\"\<precP0\>\"", "]"}]}], ",", 
+              RowBox[{"\"\<minVal\>\"", "->", 
+               RowBox[{"res", "[", "\"\<minVal\>\"", "]"}]}], ",", 
+              RowBox[{"\"\<errPLoss\>\"", "->", 
+               RowBox[{"res", "[", "\"\<errPLoss\>\"", "]"}]}], ",", 
+              RowBox[{"\"\<valido\>\"", "->", 
+               RowBox[{"res", "[", "\"\<valido\>\"", "]"}]}]}], "|>"}]}]}], 
+          "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"mVal", ",", "reglasAtaqueBase"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"rhoObj", ",", "regimesRho"}], "}"}]}], "]"}], ",", "1"}], 
+      "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Tabla", " ", "detallada", " ", "de", " ", "resultados", " ", 
+     RowBox[{"(", 
+      RowBox[{"mismo", " ", "estilo", " ", "que", " ", "seccion", " ", "3"}], 
+      ")"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"tablaBench", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"d", "[", "\"\<M\>\"", "]"}], ",", 
+         RowBox[{"d", "[", "\"\<estados\>\"", "]"}], ",", 
+         RowBox[{"Round", "[", 
+          RowBox[{
+           RowBox[{"N", "[", 
+            RowBox[{"d", "[", "\"\<lambdaKpps\>\"", "]"}], "]"}], ",", 
+           "0.001"}], "]"}], ",", 
+         RowBox[{"Round", "[", 
+          RowBox[{
+           RowBox[{"N", "[", 
+            RowBox[{"d", "[", "\"\<rho\>\"", "]"}], "]"}], ",", "0.01"}], 
+          "]"}], ",", 
+         RowBox[{"Round", "[", 
+          RowBox[{
+           RowBox[{"d", "[", "\"\<tSeg\>\"", "]"}], ",", "0.0001"}], "]"}], ",", 
+         RowBox[{"d", "[", "\"\<precUsada\>\"", "]"}], ",", 
+         RowBox[{"Round", "[", 
+          RowBox[{
+           RowBox[{"N", "[", 
+            RowBox[{"d", "[", "\"\<precP0\>\"", "]"}], "]"}], ",", "0.1"}], 
+          "]"}], ",", 
+         RowBox[{"d", "[", "\"\<minVal\>\"", "]"}], ",", 
+         RowBox[{"d", "[", "\"\<errPLoss\>\"", "]"}], ",", 
+         RowBox[{"d", "[", "\"\<valido\>\"", "]"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"d", ",", "datosBenchRaw"}], "}"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Benchmark SolverCTMC (kBase = \>\"", ",", "kBase", 
+      ",", "\"\<):\>\""}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"TableForm", "[", 
+      RowBox[{"tablaBench", ",", 
+       RowBox[{"TableHeadings", "->", 
+        RowBox[{"{", 
+         RowBox[{"None", ",", 
+          RowBox[{"{", 
+           
+           RowBox[{"\"\<M\>\"", ",", "\"\<Estados\>\"", 
+            ",", "\"\<lambda (Kpps)\>\"", ",", "\"\<rho\>\"", 
+            ",", "\"\<tReal (s)\>\"", ",", "\"\<precUsada\>\"", 
+            ",", "\"\<precP0\>\"", ",", "\"\<minVal\>\"", 
+            ",", "\"\<errPLoss\>\"", ",", "\"\<OK\>\""}], "}"}]}], "}"}]}]}], 
+      "]"}], "]"}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Resumen", " ", "de", " ", "escalado", " ", "por", " ", "regla", " ", "y",
+      " ", "cota", " ", "superior", " ", "para", " ", "el", " ", "barrido", " ",
+      "adaptativo"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"resumenPorM", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Module", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"sub", ",", "tiempos"}], "}"}], ",", 
+         RowBox[{
+          RowBox[{"sub", "=", 
+           RowBox[{"Select", "[", 
+            RowBox[{"datosBenchRaw", ",", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"#", "[", "\"\<M\>\"", "]"}], "==", "mVal"}], "&"}]}], 
+            "]"}]}], ";", "\[IndentingNewLine]", 
+          RowBox[{"tiempos", "=", 
+           RowBox[{"Lookup", "[", 
+            RowBox[{"sub", ",", "\"\<tSeg\>\""}], "]"}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"<|", 
+           RowBox[{
+            RowBox[{"\"\<M\>\"", "->", "mVal"}], ",", 
+            RowBox[{"\"\<tProm\>\"", "->", 
+             RowBox[{"Mean", "[", "tiempos", "]"}]}], ",", 
+            RowBox[{"\"\<tMax\>\"", "->", 
+             RowBox[{"Max", "[", "tiempos", "]"}]}], ",", 
+            RowBox[{"\"\<todosOK\>\"", "->", 
+             RowBox[{"AllTrue", "[", 
+              RowBox[{
+               RowBox[{"Lookup", "[", 
+                RowBox[{"sub", ",", "\"\<valido\>\""}], "]"}], ",", "TrueQ"}],
+               "]"}]}]}], "|>"}]}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"mVal", ",", "reglasAtaqueBase"}], "}"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"tBase1000", "=", 
+     RowBox[{"resumenPorM", "[", 
+      RowBox[{"[", 
+       RowBox[{"1", ",", "\"\<tMax\>\""}], "]"}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"tablaResumenM", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"d", "[", "\"\<M\>\"", "]"}], ",", 
+         RowBox[{"Round", "[", 
+          RowBox[{
+           RowBox[{"d", "[", "\"\<tProm\>\"", "]"}], ",", "0.0001"}], "]"}], ",", 
+         RowBox[{"Round", "[", 
+          RowBox[{
+           RowBox[{"d", "[", "\"\<tMax\>\"", "]"}], ",", "0.0001"}], "]"}], ",", 
+         RowBox[{"If", "[", 
+          RowBox[{
+           RowBox[{"tBase1000", ">", "0"}], ",", 
+           RowBox[{"Round", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"d", "[", "\"\<tMax\>\"", "]"}], "/", "tBase1000"}], ",",
+              "0.01"}], "]"}], ",", "\"\<\[LongDash]\>\""}], "]"}], ",", 
+         RowBox[{"d", "[", "\"\<todosOK\>\"", "]"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"d", ",", "resumenPorM"}], "}"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", "\"\<\\nResumen de escalado por M:\>\"", "]"}], 
+    ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"TableForm", "[", 
+      RowBox[{"tablaResumenM", ",", 
+       RowBox[{"TableHeadings", "->", 
+        RowBox[{"{", 
+         RowBox[{"None", ",", 
+          RowBox[{"{", 
+           
+           RowBox[{"\"\<M\>\"", ",", "\"\<tProm (s)\>\"", 
+            ",", "\"\<tMax (s)\>\"", ",", "\"\<Factor vs M=1000\>\"", 
+            ",", "\"\<Todos OK\>\""}], "}"}]}], "}"}]}]}], "]"}], "]"}], 
+    ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Estimacion", " ", 
+      RowBox[{"conservadora", ":", 
+       RowBox[{
+        RowBox[{"15", " ", 
+         RowBox[{"(", 
+          RowBox[{"M", "=", "1000"}], ")"}]}], "+", 
+        RowBox[{"17", " ", 
+         RowBox[{"(", 
+          RowBox[{"M", "=", "5000"}], ")"}]}], "+", 
+        RowBox[{"17", " ", 
+         RowBox[{"(", 
+          RowBox[{"M", "=", "10000"}], ")"}]}]}]}]}], "=", 
+     RowBox[{"49", " ", "puntos"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"nPuntosFig6", "=", 
+     RowBox[{"{", 
+      RowBox[{"15", ",", "17", ",", "17"}], "}"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"cotaFig6", "=", 
+     RowBox[{"Total", "[", 
+      RowBox[{"nPuntosFig6", "*", 
+       RowBox[{"Lookup", "[", 
+        RowBox[{"resumenPorM", ",", "\"\<tMax\>\""}], "]"}]}], "]"}]}], ";"}],
+    "\n", 
+   RowBox[{
+    RowBox[{"tTotalBench", "=", 
+     RowBox[{"Total", "[", 
+      RowBox[{"Lookup", "[", 
+       RowBox[{"datosBenchRaw", ",", "\"\<tSeg\>\""}], "]"}], "]"}]}], ";"}], 
+   "\n", 
+   RowBox[{
+    RowBox[{"todosValidos", "=", 
+     RowBox[{"AllTrue", "[", 
+      RowBox[{
+       RowBox[{"Lookup", "[", 
+        RowBox[{"datosBenchRaw", ",", "\"\<valido\>\""}], "]"}], ",", 
+       "TrueQ"}], "]"}]}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<\\nTiempo total del benchmark: \>\"", ",", 
+      RowBox[{"Round", "[", 
+       RowBox[{"tTotalBench", ",", "0.01"}], "]"}], 
+      ",", "\"\< s | Todos OK: \>\"", ",", "todosValidos"}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Cota superior barrido Fig. 6 (49 puntos, usando M fijo en \
+lugar de Mbar): \>\"", ",", 
+      RowBox[{"Round", "[", 
+       RowBox[{"cotaFig6", ",", "0.1"}], "]"}], ",", "\"\< s (~\>\"", ",", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"cotaFig6", "/", "60"}], ",", "0.01"}], "]"}], 
+      ",", "\"\< min)\>\""}], "]"}], ";"}]}]}]], "Input",
+ CellChangeTimes->{4.0074760043813896`*^9},
+ CellLabel->"In[61]:=",ExpressionUUID->"c74197a3-84b7-384c-9807-2402b00093f5"]
 }, Open  ]]
 },
-WindowSize->{478, 557},
-WindowMargins->{{0, Automatic}, {Automatic, 0}},
+WindowSize->{574.8, 645.6},
+WindowMargins->{{Automatic, -4.7999999999999545`}, {Automatic, 0}},
 SpellingDictionaries->{"CorrectWords"->{
  "Inchauspi", "Tambien", "kernel", "Ecs", "Ec", "\[Lambda]i"}},
 Magnification:>0.6 Inherited,
-FrontEndVersion->"13.3 para Microsoft Windows (64-bit) (July 24, 2023)",
+FrontEndVersion->"15.0 para Microsoft Windows (64-bit) (July 2, 2026)",
 StyleDefinitions->FrontEnd`FileName[{"Report"}, "StandardReport.nb", 
   CharacterEncoding -> "UTF-8"],
 ExpressionUUID->"d15fee58-8d59-4a1f-ac0a-1cb5acadc184"
@@ -1535,39 +1708,28 @@ CellTagsIndex->{}
 (*NotebookFileOutline
 Notebook[{
 Cell[CellGroupData[{
-Cell[580, 22, 177, 3, 95, "Title",ExpressionUUID->"9887379b-7f82-4554-9d71-5ea3bcbaf3ba"],
-Cell[CellGroupData[{
-Cell[782, 29, 5487, 160, 443, "Input",ExpressionUUID->"5c05fd8b-daf6-4461-9352-ac9daf0e5912"],
-Cell[CellGroupData[{
-Cell[6294, 193, 671, 15, 24, "Print",ExpressionUUID->"f4b2fff2-4f46-49c6-9674-493aa410270b"],
-Cell[6968, 210, 609, 14, 16, "Print",ExpressionUUID->"b76456d6-1b99-4a5f-afc3-406c6f15a2c3"],
-Cell[7580, 226, 642, 13, 16, "Print",ExpressionUUID->"8975de47-b48d-46ac-a182-975b6303c853"]
-}, Open  ]]
-}, Open  ]]
+Cell[576, 22, 177, 3, 57, "Title",ExpressionUUID->"9887379b-7f82-4554-9d71-5ea3bcbaf3ba"],
+Cell[756, 27, 5476, 157, 429, "Input",ExpressionUUID->"5c05fd8b-daf6-4461-9352-ac9daf0e5912"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[8283, 246, 254, 4, 95, "Title",ExpressionUUID->"643037a9-b5a5-4205-82df-1cfd4b7ec893"],
-Cell[8540, 252, 6926, 154, 820, "Text",ExpressionUUID->"b7db18aa-b08c-49d5-978c-917263294c98"],
-Cell[15469, 408, 20606, 507, 1321, "Input",ExpressionUUID->"02b366b9-eb0b-47ea-a6f6-6c990280b2e1"],
-Cell[36078, 917, 223, 8, 48, "Text",ExpressionUUID->"f5c6064d-9e0a-4a5d-8f42-baeead336358"],
-Cell[CellGroupData[{
-Cell[36326, 929, 1739, 42, 101, "Input",ExpressionUUID->"40b82f40-f7a0-4370-ab5a-12f6b538322a"],
-Cell[CellGroupData[{
-Cell[38090, 975, 553, 9, 16, "Print",ExpressionUUID->"ea27ae69-2d0c-4098-89af-bbc01a5111d6"],
-Cell[38646, 986, 1281, 24, 24, "Print",ExpressionUUID->"75aa5128-cf19-40f1-bcd9-1bffca3e3d63"]
-}, Open  ]]
-}, Open  ]],
-Cell[39954, 1014, 118, 3, 20, "Text",ExpressionUUID->"460307d4-e5c2-471f-95d0-0573f4e7546d"]
+Cell[6269, 189, 254, 4, 57, "Title",ExpressionUUID->"643037a9-b5a5-4205-82df-1cfd4b7ec893"],
+Cell[6526, 195, 6926, 154, 714, "Text",ExpressionUUID->"b7db18aa-b08c-49d5-978c-917263294c98"],
+Cell[13455, 351, 20583, 505, 1233, "Input",ExpressionUUID->"02b366b9-eb0b-47ea-a6f6-6c990280b2e1"],
+Cell[34041, 858, 223, 8, 45, "Text",ExpressionUUID->"f5c6064d-9e0a-4a5d-8f42-baeead336358"],
+Cell[34267, 868, 1739, 42, 88, "Input",ExpressionUUID->"40b82f40-f7a0-4370-ab5a-12f6b538322a"],
+Cell[36009, 912, 118, 3, 20, "Text",ExpressionUUID->"460307d4-e5c2-471f-95d0-0573f4e7546d"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[40109, 1022, 321, 6, 58, "Title",ExpressionUUID->"2ad23640-b414-4fc1-b984-53952504c0e7"],
-Cell[40433, 1030, 4639, 136, 285, "Text",ExpressionUUID->"e424d30b-f35a-4b7c-a6fc-cc94598da9ee"],
-Cell[45075, 1168, 5962, 140, 384, "Input",ExpressionUUID->"1986a8c0-d7a9-4423-bba4-4b904a51652e"],
-Cell[51040, 1310, 151, 3, 20, "Text",ExpressionUUID->"16080984-0299-4b5a-95ae-87b87b1d40fb"],
+Cell[36164, 920, 321, 6, 57, "Title",ExpressionUUID->"2ad23640-b414-4fc1-b984-53952504c0e7"],
+Cell[36488, 928, 4639, 136, 266, "Text",ExpressionUUID->"e424d30b-f35a-4b7c-a6fc-cc94598da9ee"],
+Cell[41130, 1066, 5962, 140, 326, "Input",ExpressionUUID->"1986a8c0-d7a9-4423-bba4-4b904a51652e"],
+Cell[47095, 1208, 151, 3, 20, "Text",ExpressionUUID->"16080984-0299-4b5a-95ae-87b87b1d40fb"],
+Cell[47249, 1213, 4543, 117, 271, "Input",ExpressionUUID->"b3626ab0-41fd-4b0a-ae61-6dc6a5ecca48"]
+}, Open  ]],
 Cell[CellGroupData[{
-Cell[51216, 1317, 4543, 117, 306, "Input",ExpressionUUID->"b3626ab0-41fd-4b0a-ae61-6dc6a5ecca48"],
-Cell[55762, 1436, 3103, 75, 72, "Print",ExpressionUUID->"f33dadb5-933c-41fe-8cc1-c06aa8987cc1"]
-}, Open  ]]
+Cell[51829, 1335, 189, 4, 93, "Title",ExpressionUUID->"152f107c-4c14-6d41-9437-bb4dbbfd3b96"],
+Cell[52021, 1341, 2547, 49, 360, "Text",ExpressionUUID->"d8d71251-49cc-b24b-b1d1-312a3446eed4"],
+Cell[54571, 1392, 11623, 293, 827, "Input",ExpressionUUID->"c74197a3-84b7-384c-9807-2402b00093f5"]
 }, Open  ]]
 }
 ]
