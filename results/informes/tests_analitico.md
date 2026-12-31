@@ -1,6 +1,6 @@
 # Informe de tests unitarios del modelo analítico (CTMC)
 
-- **Fecha de ejecución:** 2026-12-28 21:30:11
+- **Fecha de ejecución:** 2026-12-31 13:44:04
 - **Cuaderno origen:** `mathematica/02_TestsUnitarios.nb` (cargando `SolverCTMC` de `01_ModeloAnalitico_CTMC.nb`)
 - **Parámetros base (SI):** `K = 512`, `1/mu = 2.65 us`, `1/r = 0.05 us`
 - **Veredicto global:** **PASS**
@@ -27,7 +27,7 @@ Métricas evaluadas: gamma, pLoss, Kbar, W, Wq, Uutil y p0. Tolerancia relativa:
 
 ## T2 — Límite M/G/1 Pollaczek-Khinchin (K = 512, M = 100, rho = 0.60)
 
-Se emplea `Var(X) = 1/mu^2 + M/r^2` (corrigiendo la errata tipográfica de etiqueta `Xbar` en la Sección III del artículo), con `Cs^2 = 0.1243`, `pLoss = 9.00e-189`, `precP0 = 401.1` y tolerancia relativa `1.00e-10`.
+Se emplea `Var(X) = 1/mu^2 + M/r^2`, con `Cs^2 = 0.1243`, `pLoss = 9.00e-189`, `precP0 = 401.1` y tolerancia relativa `1.00e-10`.
 
 | Métrica | CTMC | P-K (M/G/1) |
 | --- | :---: | :---: |
@@ -38,7 +38,7 @@ Se emplea `Var(X) = 1/mu^2 + M/r^2` (corrigiendo la errata tipográfica de etiqu
 
 ## T3 — Saturación profunda (K = 512, M = 5000, lambda = 20.0 Kpps, rho = 5.053)
 
-`tReal = 3.5922 s`, `precP0 = 280.3`, `minVal = 1.05e-3`, `errPLossInv = 0 (< 1e-280)`.
+`tReal = 7.0990 s`, `precP0 = 280.3`, `minVal = 1.05e-3`, `errPLossInv = 0 (< 1e-280)`.
 
 | Métrica | CTMC | Límite / Ref | errRel | tol |
 | --- | :---: | :---: | :---: | :---: |
@@ -51,12 +51,12 @@ Se emplea `Var(X) = 1/mu^2 + M/r^2` (corrigiendo la errata tipográfica de etiqu
 
 ## Stress test — Peor caso (K = 512, M = 10000, N = 10001, 5120513 estados)
 
-Criterios de invariantes: `valido == True`, `precP0 >= 25`, `minVal >= 0` y `errPLossInv < 1e-8`. Tiempo total: `23.6849 s`.
+Criterios de invariantes: `valido == True`, `precP0 >= 25`, `minVal >= 0` y `errPLossInv < 1e-8`. Tiempo total: `44.5286 s`.
 
 | Escenario | lambda (Kpps) | rho | tReal (s) | precUsada | precP0 | minVal | errPLossInv | Estado |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Subcritico (rho=0.5) | 0.9947 | 0.500 | 7.8652 | 586 | 418.0 | 1.29e-287 | 0 (< 1e-417) | PASS |
-| Critico (rho=1.0) | 1.9895 | 1.000 | 8.7737 | 586 | 300.7 | 1.98e-8 | 0 (< 1e-300) | PASS |
-| Saturacion max (20 Kpps) | 20.0000 | 10.053 | 7.0460 | 300 | 292.8 | 1.05e-3 | 0 (< 1e-292) | PASS |
+| Subcritico (rho=0.5) | 0.9947 | 0.500 | 14.0300 | 586 | 418.0 | 1.29e-287 | 0 (< 1e-417) | PASS |
+| Critico (rho=1.0) | 1.9895 | 1.000 | 16.1894 | 586 | 300.7 | 1.98e-8 | 0 (< 1e-300) | PASS |
+| Saturacion max (20 Kpps) | 20.0000 | 10.053 | 14.3092 | 300 | 292.8 | 1.05e-3 | 0 (< 1e-292) | PASS |
 
 *(El Test T4 de equivalencia Erlang frente a bucle para M = 10 se verifica en OMNeT++.)*

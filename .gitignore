@@ -2,6 +2,9 @@
 omnetpp/out/
 omnetpp/results/
 omnetpp/Makefile
+omnetpp/FirewallSim
+omnetpp/FirewallSim_dbg
+omnetpp/.settings/
 omnetpp/*_m.cc
 omnetpp/*_m.h
 *.o
