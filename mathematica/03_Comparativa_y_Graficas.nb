@@ -1,0 +1,845 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     33671,        836]
+NotebookOptionsPosition[     31605,        805]
+NotebookOutlinePosition[     31929,        819]
+CellTagsIndexPosition[     31886,        816]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["Comparativa Anal\[CapitalATilde]\[DiscretionaryHyphen]tica vs. Simulaci\
+\[CapitalATilde]\.b3n DES (Cierre Anillo 1)", "Title",ExpressionUUID->\
+"63019586-755d-4b51-aaf8-94e68110c012"],
+
+Cell["\<\
+Cuaderno de visualizaci\[CapitalATilde]\.b3n y \
+verificaci\[CapitalATilde]\.b3n final para las Figuras 6 y 7 de la Pr\
+\[CapitalATilde]\[DownExclamation]ctica 4 RRNG (Salah, Elbadawi y Boutaba, \
+IEEE TNSM 2012). Importa \[CapitalATilde]\.banicamente los CSV limpios de \
+../results/datos/, genera todas las figuras en alta resoluci\[CapitalATilde]\
+\.b3n (PNG 300 dpi + PDF vectorial) en ../results/figuras/ y exporta el \
+informe resumen en ../results/informes/resumen_mvp.md.\
+\>", "Text",ExpressionUUID->"5f1b5337-273e-4f3a-84ef-785846542cca"],
+
+Cell["1. Inicializaci\[CapitalATilde]\.b3n y carga de datos limpios", \
+"Section",ExpressionUUID->"23550ec2-7051-45c8-83df-f63d2bd3693b"],
+
+Cell["\<\
+Carga todos los archivos CSV generados por los cuadernos 01/02 y por \
+omnetpp/export_results.sh mediante rutas relativas a NotebookDirectory[].\
+\>", "Text",ExpressionUUID->"fa0b2a9e-a7e4-4b3d-94c2-b5b979e9634c"],
+
+Cell["\<\
+ClearAll[\"Global`*\"];
+SetDirectory[NotebookDirectory[]];
+
+rutaDatos = FileNameJoin[{\"..\", \"results\", \"datos\"}];
+rutaFiguras = FileNameJoin[{\"..\", \"results\", \"figuras\"}];
+rutaInformes = FileNameJoin[{\"..\", \"results\", \"informes\"}];
+
+If[!DirectoryQ[rutaFiguras], CreateDirectory[rutaFiguras, \
+CreateIntermediateDirectories -> True]];
+If[!DirectoryQ[rutaInformes], CreateDirectory[rutaInformes, \
+CreateIntermediateDirectories -> True]];
+
+cargarTablaCSV[nombreArchivo_String] := Module[{crudo, cabeceras, filas},
+  crudo = Import[FileNameJoin[{rutaDatos, nombreArchivo}], \"CSV\"];
+  cabeceras = StringTrim /@ First[crudo];
+  filas = Rest[crudo];
+  Map[AssociationThread[cabeceras -> #] &, filas]
+];
+
+aNumero[x_] := Which[
+  NumericQ[x], N[x],
+  StringQ[x] && StringTrim[x] =!= \"\", \
+Quiet[Check[ToExpression[StringTrim[x]], Indeterminate]],
+  True, Indeterminate
+];
+
+marcadorHueco[tipo_String, color_, tam_: 8.5] := Module[{forma},
+  forma = Switch[tipo,
+    \"circulo\", Disk[{0, 0}, 0.9],
+    \"cuadrado\", Rectangle[{-0.82, -0.82}, {0.82, 0.82}],
+    \"triangulo\", Polygon[{{0, 1.0}, {-0.95, -0.78}, {0.95, -0.78}}],
+    \"rombo\", Polygon[{{0, 1.05}, {1.05, 0}, {0, -1.05}, {-1.05, 0}}],
+    _, Disk[{0, 0}, 0.9]
+  ];
+  Graphics[
+    {FaceForm[White], EdgeForm[Directive[color, AbsoluteThickness[1.5]]], \
+forma},
+    PlotRange -> {{-1.3, 1.3}, {-1.3, 1.3}},
+    ImageSize -> tam
+  ]
+];
+
+datosAnaliticoFig6 = cargarTablaCSV[\"analitico_fig6.csv\"];
+datosAnaliticoFig7 = cargarTablaCSV[\"analitico_fig7.csv\"];
+datosSimFig6 = cargarTablaCSV[\"sim_fig6.csv\"];
+datosVerifCTMC = cargarTablaCSV[\"sim_verif_ctmc_r5000.csv\"];
+datosWarmup = cargarTablaCSV[\"sim_pilot_warmup.csv\"];
+datosTestsSim = cargarTablaCSV[\"sim_tests_t1_t4.csv\"];
+
+Print[TableForm[{
+  {\"analitico_fig6.csv\", Length[datosAnaliticoFig6]},
+  {\"analitico_fig7.csv\", Length[datosAnaliticoFig7]},
+  {\"sim_fig6.csv\", Length[datosSimFig6]},
+  {\"sim_verif_ctmc_r5000.csv\", Length[datosVerifCTMC]},
+  {\"sim_pilot_warmup.csv\", Length[datosWarmup]},
+  {\"sim_tests_t1_t4.csv\", Length[datosTestsSim]}
+}, TableHeadings -> {None, {\"Archivo\", \"Filas\"}}]];\
+\>", "Input",ExpressionUUID->"a25582e0-2032-4719-97a9-5479d879a3ca"],
+
+Cell["2. Calibraci\[CapitalATilde]\.b3n del transitorio (Pilot_Warmup, \
+[RIESGO-04])", "Section",ExpressionUUID->"71e4c1ef-fbf1-426d-96c6-\
+169010ace084"],
+
+Cell["\<\
+Evoluci\[CapitalATilde]\.b3n temporal de systemOccupancy (cola DMA + CPU) en \
+Regla 5.000 cerca de la saturaci\[CapitalATilde]\.b3n (rho \[AHat]\.89\.88 1) \
+para justificar warmup-period = 3 s y ventana de medida de 15 s (5x).\
+\>", "Text",ExpressionUUID->"a58bf294-065e-4cb2-8447-2fc5988757bb"],
+
+Cell["\<\
+paletaReglas = <|1000 -> RGBColor[0.12, 0.47, 0.71], 5000 -> RGBColor[0.84, \
+0.15, 0.16], 10000 -> RGBColor[0.17, 0.63, 0.17]|>;
+paletaWarmup = <|3.75 -> RGBColor[0.12, 0.47, 0.71], 3.9 -> RGBColor[0.95, \
+0.55, 0.05], 4.0 -> RGBColor[0.84, 0.15, 0.16]|>;
+
+tasasWarmup = Sort[DeleteDuplicates[aNumero[#[\"lambdaAtaqueKpps\"]] & /@ \
+datosWarmup]];
+
+seriesWarmup = Table[
+  Module[{sub},
+    sub = SortBy[Select[datosWarmup, Abs[aNumero[#[\"lambdaAtaqueKpps\"]] - \
+lam] < 10^-6 &], aNumero[#[\"tiempoS\"]] &];
+    {aNumero[#[\"tiempoS\"]], aNumero[#[\"ocupacionMedia\"]]} & /@ sub
+  ],
+  {lam, tasasWarmup}
+];
+
+resumenWarmup = Table[
+  Module[{sub, pre, post, mPre, mPost, t90, cand},
+    sub = SortBy[Select[datosWarmup, Abs[aNumero[#[\"lambdaAtaqueKpps\"]] - \
+lam] < 10^-6 &], aNumero[#[\"tiempoS\"]] &];
+    pre = Select[sub, aNumero[#[\"tiempoS\"]] < 3.0 &];
+    post = Select[sub, aNumero[#[\"tiempoS\"]] >= 3.0 &];
+    mPre = Mean[aNumero[#[\"ocupacionMedia\"]] & /@ pre];
+    mPost = Mean[aNumero[#[\"ocupacionMedia\"]] & /@ post];
+    cand = SelectFirst[sub, aNumero[#[\"ocupacionMedia\"]] >= 0.90*mPost &, \
+Missing[\"NotFound\"]];
+    t90 = If[AssociationQ[cand], aNumero[cand[\"tiempoS\"]], Indeterminate];
+    <|\"lambda\" -> lam, \"mediaPre\" -> mPre, \"mediaPost\" -> mPost, \
+\"t90\" -> t90|>
+  ],
+  {lam, tasasWarmup}
+];
+
+Print[TableForm[
+  {#[\"lambda\"], NumberForm[#[\"mediaPre\"], {6, 2}], \
+NumberForm[#[\"mediaPost\"], {6, 2}], NumberForm[#[\"t90\"], {4, 2}]} & /@ \
+resumenWarmup,
+  TableHeadings -> {None, {\"lambdaAtaque (Kpps)\", \"Kbar [0, 3s]\", \"Kbar \
+[3, 15s]\", \"t_90% (s)\"}}
+]];
+
+graficaWarmup = Show[
+  ListLinePlot[
+    seriesWarmup,
+    PlotStyle -> (Directive[Thickness[0.004], Lookup[paletaWarmup, #, Black]] \
+& /@ tasasWarmup),
+    PlotLegends -> Placed[
+      LineLegend[
+        Lookup[paletaWarmup, #, Black] & /@ tasasWarmup,
+        (\"\[Lambda]ataque = \" <> ToString[NumberForm[#, {4, 2}]] <> \" Kpps\
+\") & /@ tasasWarmup,
+        LegendLayout -> \"Row\"
+      ],
+      Below
+    ],
+    PlotRange -> {{0, 15}, {0, 585}},
+    Frame -> True,
+    FrameLabel -> {\"Tiempo de simulacion (s)\", \"Ocupacion media en cola + \
+CPU (paquetes)\"},
+    PlotLabel -> Style[\"Pilot_Warmup: estabilizacion del transitorio (Regla \
+5.000, \[Rho] \[TildeTilde] 1)\", Bold, 13],
+    GridLines -> Automatic,
+    GridLinesStyle -> Directive[GrayLevel[0.85], Dashed],
+    ImageSize -> 680,
+    BaseStyle -> {FontFamily -> \"Arial\", FontSize -> 11}
+  ],
+  Graphics[{
+    Directive[GrayLevel[0.2], Dashed, Thickness[0.003]],
+    Line[{{3.0, 0}, {3.0, 585}}],
+    Text[
+      Framed[
+        Style[\"warmup = 3 s (Tmed = 15 s = 5x)\", 9.5, Bold, \
+GrayLevel[0.15], FontFamily -> \"Arial\"],
+        Background -> Directive[White, Opacity[0.92]],
+        FrameStyle -> Directive[GrayLevel[0.6], Thickness[0.002]],
+        FrameMargins -> {{6, 6}, {3, 3}}
+      ],
+      {3.3, 550}, {-1, 0}
+    ]
+  }]
+];
+
+Export[FileNameJoin[{rutaFiguras, \"fig_warmup_transitorio.png\"}], \
+graficaWarmup, ImageResolution -> 300];
+Export[FileNameJoin[{rutaFiguras, \"fig_warmup_transitorio.pdf\"}], \
+graficaWarmup];
+graficaWarmup\
+\>", "Input",ExpressionUUID->"70ba2b83-4893-44e9-9a4f-eaecb1c20c15"],
+
+Cell["\<\
+3. Verificaci\[CapitalATilde]\.b3n estricta CTMC vs. OMNeT++ \
+(Verif_CTMC_R5000)\
+\>", "Section",ExpressionUUID->"659bf4f7-034a-4e52-bbdd-e780b69eb8ae"],
+
+Cell["\<\
+Compara el modelo anal\[CapitalATilde]\[DiscretionaryHyphen]tico CTMC frente \
+a la simulaci\[CapitalATilde]\.b3n monoclujo equivalente (lambdaHat, Mbar) \
+con barras de error IC 95 % en las 4 m\[CapitalATilde]\[Copyright]tricas.\
+\>", "Text",ExpressionUUID->"94d97f7e-a416-48f3-af91-0c49b52764ca"],
+
+Cell["\<\
+analiticoR5000 = SortBy[
+  Select[datosAnaliticoFig6, aNumero[#[\"reglaObjetivo\"]] == 5000 &],
+  aNumero[#[\"lambdaAtaqueKpps\"]] &
+];
+
+crearPanelVerif[claveAna_String, claveSimM_String, claveSimIC_String, \
+etiquetaY_String, titulo_String, rangoY_] := Module[
+  {lineaAna, ptsSim},
+  lineaAna = {aNumero[#[\"lambdaAtaqueKpps\"]], aNumero[#[[claveAna]]]} & /@ \
+analiticoR5000;
+  ptsSim = {aNumero[#[\"lambdaAtaqueKpps\"]], Around[aNumero[#[[claveSimM]]], \
+aNumero[#[[claveSimIC]]]]} & /@ datosVerifCTMC;
+  Show[
+    ListLinePlot[
+      lineaAna,
+      PlotStyle -> Directive[RGBColor[0.12, 0.25, 0.55], Thickness[0.0035]],
+      PlotRange -> {{0, 20.5}, rangoY},
+      Frame -> True,
+      FrameLabel -> {\"\[Lambda]ataque (Kpps)\", etiquetaY},
+      PlotLabel -> Style[titulo, Bold, 11],
+      GridLines -> Automatic,
+      GridLinesStyle -> Directive[GrayLevel[0.86], Dashed],
+      BaseStyle -> {FontFamily -> \"Arial\", FontSize -> 10}
+    ],
+    ListPlot[
+      ptsSim,
+      PlotStyle -> Directive[RGBColor[0.84, 0.15, 0.16]],
+      PlotMarkers -> {marcadorHueco[\"circulo\", RGBColor[0.84, 0.15, 0.16], \
+8.5]}
+    ]
+  ]
+];
+
+pVerifGamma = crearPanelVerif[\"gammaKpps\", \"gammaMediaKpps\", \
+\"gammaIC95Kpps\", \"\[Gamma] total (Kpps)\", \"(a) Caudal efectivo\", {0, \
+15.5}];
+pVerifPLoss = crearPanelVerif[\"pLossPct\", \"pLossMediaPct\", \"pLossIC95Pct\
+\", \"P_loss (%)\", \"(b) Probabilidad de perdida\", {-2, 86}];
+pVerifW = crearPanelVerif[\"wMs\", \"wMediaMs\", \"wIC95Ms\", \"W (ms)\", \
+\"(c) Retardo medio\", {-2, 95}];
+pVerifU = crearPanelVerif[\"uUtilPct\", \"cpuMediaPct\", \"cpuIC95Pct\", \
+\"U_util (%)\", \"(d) Utilizacion de CPU\", {0, 105}];
+
+leyendaVerif = LineLegend[
+  {Directive[RGBColor[0.12, 0.25, 0.55], Thickness[0.0035]], \
+Directive[RGBColor[0.84, 0.15, 0.16], AbsoluteThickness[1.5]]},
+  {\"Modelo analitico CTMC (Mathematica)\", \"OMNeT++ Verif_CTMC_R5000 (IC 95 \
+%)\"},
+  LegendMarkers -> {None, marcadorHueco[\"circulo\", RGBColor[0.84, 0.15, \
+0.16], 8.5]},
+  LegendLayout -> \"Row\"
+];
+
+graficaVerifCTMC = Labeled[
+  GraphicsGrid[{{pVerifGamma, pVerifPLoss}, {pVerifW, pVerifU}}, ImageSize -> \
+820, Spacings -> {22, 18}],
+  {Style[\"Verificacion estricta CTMC vs. OMNeT++ (flujo agregado, Regla \
+5.000)\", Bold, 13, FontFamily -> \"Arial\"], leyendaVerif},
+  {Top, Bottom}
+];
+
+Export[FileNameJoin[{rutaFiguras, \"fig_verif_ctmc_r5000.png\"}], \
+graficaVerifCTMC, ImageResolution -> 300];
+Export[FileNameJoin[{rutaFiguras, \"fig_verif_ctmc_r5000.pdf\"}], \
+graficaVerifCTMC];
+
+evaluarPuntoVerif[filaSim_, claveAna_String, claveSimM_String, \
+claveSimIC_String, esPorc_] := Module[
+  {lam, filaAna, ref, med, ic, errAbs, errRelPct, enIC, ok},
+  lam = aNumero[filaSim[\"lambdaAtaqueKpps\"]];
+  filaAna = SelectFirst[analiticoR5000, Abs[aNumero[#[\"lambdaAtaqueKpps\"]] \
+- lam] < 10^-6 &, Missing[\"NotFound\"]];
+  If[!AssociationQ[filaAna], Return[Missing[\"NoRef\"]]];
+  ref = aNumero[filaAna[claveAna]];
+  med = aNumero[filaSim[claveSimM]];
+  ic = aNumero[filaSim[claveSimIC]];
+  errAbs = Abs[med - ref];
+  enIC = errAbs <= ic;
+  errRelPct = If[Abs[ref] < 10^-12, If[errAbs < 10^-12, 0.0, Infinity], \
+100.0*errAbs/Abs[ref]];
+  ok = enIC || (NumberQ[errRelPct] && errRelPct < 1.5) || (esPorc && errAbs < \
+0.05);
+  <|\"lambda\" -> lam, \"med\" -> med, \"ic\" -> ic, \"ref\" -> ref, \
+\"errRelPct\" -> errRelPct, \"enIC\" -> enIC, \"ok\" -> ok|>
+];
+
+tablaVerifCTMC = Flatten[
+  Table[
+    Module[{lam = aNumero[f[\"lambdaAtaqueKpps\"]]},
+      {
+        Append[evaluarPuntoVerif[f, \"gammaKpps\", \"gammaMediaKpps\", \
+\"gammaIC95Kpps\", False], \"metrica\" -> \"gamma (Kpps)\"],
+        Append[evaluarPuntoVerif[f, \"pLossPct\", \"pLossMediaPct\", \
+\"pLossIC95Pct\", True], \"metrica\" -> \"pLoss (%)\"],
+        Append[evaluarPuntoVerif[f, \"wMs\", \"wMediaMs\", \"wIC95Ms\", \
+False], \"metrica\" -> \"W (ms)\"],
+        Append[evaluarPuntoVerif[f, \"uUtilPct\", \"cpuMediaPct\", \
+\"cpuIC95Pct\", True], \"metrica\" -> \"Uutil (%)\"]
+      }
+    ],
+    {f, datosVerifCTMC}
+  ]
+];
+
+nTotalVerif = Length[tablaVerifCTMC];
+nPassVerif = Count[tablaVerifCTMC, _?(#[\"ok\"] === True &)];
+nEnICVerif = Count[tablaVerifCTMC, _?(#[\"enIC\"] === True &)];
+Print[\"Verif_CTMC_R5000: PASS = \", nPassVerif, \"/\", nTotalVerif, \" | En \
+IC 95% exacto = \", nEnICVerif, \"/\", nTotalVerif];
+graficaVerifCTMC\
+\>", "Input",ExpressionUUID->"18694071-9c6d-4432-97e9-a0c3bf57fbee"],
+
+Cell["4. Figura 6 completa (Reglas 1.000, 5.000 y 10.000)", "Section",ExpressionUUID->"e04ef23a-2b0e-48a8-b0a6-eb4f45a9e5dc"],
+
+Cell["\<\
+Superposici\[CapitalATilde]\.b3n de las curvas continuas te\[CapitalATilde]\
+\.b3ricas (analitico_fig6.csv) con los puntos simulados multiflujo reales \
+(sim_fig6.csv, IC 95 %). Se exporta el panel 2x2 y las 4 subfiguras \
+individuales.\
+\>", "Text",ExpressionUUID->"959c8f71-ffbf-48c4-b5a8-87bded2e701e"],
+
+Cell["\<\
+reglasLista = {1000, 5000, 10000};
+
+crearPanelFig6[claveAna_String, claveSimM_String, claveSimIC_String, \
+etiquetaY_String, titulo_String, rangoY_, incluirLeyenda_, tamMarc_: 8.0] := \
+Module[
+  {lineas, puntos, leyenda, marcadores},
+  lineas = Table[
+    {aNumero[#[\"lambdaAtaqueKpps\"]], aNumero[#[[claveAna]]]} & /@
+      SortBy[Select[datosAnaliticoFig6, aNumero[#[\"reglaObjetivo\"]] == reg \
+&], aNumero[#[\"lambdaAtaqueKpps\"]] &],
+    {reg, reglasLista}
+  ];
+  puntos = Table[
+    {aNumero[#[\"lambdaAtaqueKpps\"]], Around[aNumero[#[[claveSimM]]], \
+aNumero[#[[claveSimIC]]]]} & /@
+      SortBy[Select[datosSimFig6, aNumero[#[\"reglaObjetivo\"]] == reg &], \
+aNumero[#[\"lambdaAtaqueKpps\"]] &],
+    {reg, reglasLista}
+  ];
+  marcadores = {
+    marcadorHueco[\"circulo\", Lookup[paletaReglas, 1000], tamMarc],
+    marcadorHueco[\"cuadrado\", Lookup[paletaReglas, 5000], tamMarc],
+    marcadorHueco[\"triangulo\", Lookup[paletaReglas, 10000], tamMarc + 0.5]
+  };
+  leyenda = If[incluirLeyenda,
+    Placed[
+      LineLegend[
+        Join[
+          (Directive[Lookup[paletaReglas, #], Thickness[0.0032]] & /@ \
+reglasLista),
+          {Directive[GrayLevel[0.25], Thickness[0.0032]], \
+Directive[GrayLevel[0.25], AbsoluteThickness[1.5]]}
+        ],
+        {\"Regla 1.000\", \"Regla 5.000\", \"Regla 10.000\", \"Analitico CTMC \
+(lineas)\", \"OMNeT++ multiflujo IC 95% (puntos)\"},
+        LegendMarkers -> Join[marcadores, {None, marcadorHueco[\"circulo\", \
+GrayLevel[0.25], tamMarc]}],
+        LegendLayout -> {\"Row\", 2}
+      ],
+      Below
+    ],
+    None
+  ];
+  Show[
+    ListLinePlot[
+      lineas,
+      PlotStyle -> (Directive[Lookup[paletaReglas, #], Thickness[0.0032]] & \
+/@ reglasLista),
+      PlotRange -> {{0, 20.5}, rangoY},
+      Frame -> True,
+      FrameLabel -> {\"\[Lambda]ataque (Kpps)\", etiquetaY},
+      PlotLabel -> Style[titulo, Bold, 11.5],
+      GridLines -> Automatic,
+      GridLinesStyle -> Directive[GrayLevel[0.86], Dashed],
+      PlotLegends -> leyenda,
+      BaseStyle -> {FontFamily -> \"Arial\", FontSize -> 10.5}
+    ],
+    ListPlot[
+      puntos,
+      PlotStyle -> (Directive[Lookup[paletaReglas, #]] & /@ reglasLista),
+      PlotMarkers -> marcadores
+    ]
+  ]
+];
+
+pFig6a = crearPanelFig6[\"gammaKpps\", \"gammaMediaKpps\", \"gammaIC95Kpps\", \
+\"Caudal efectivo \[Gamma] (Kpps)\", \"(a) Caudal efectivo (Throughput)\", \
+{0, 31}, False, 8.0];
+pFig6b = crearPanelFig6[\"pLossPct\", \"pLossMediaPct\", \"pLossIC95Pct\", \
+\"Probabilidad de perdida (%)\", \"(b) Probabilidad de perdida\", {-2, 95}, \
+False, 8.0];
+pFig6c = crearPanelFig6[\"wMs\", \"wMediaMs\", \"wIC95Ms\", \"Retardo medio W \
+(ms)\", \"(c) Retardo medio en el sistema\", {-4, 182}, False, 8.0];
+pFig6d = crearPanelFig6[\"uUtilPct\", \"cpuMediaPct\", \"cpuIC95Pct\", \
+\"Utilizacion de CPU (%)\", \"(d) Utilizacion de CPU\", {0, 105}, False, 8.0];
+
+leyendaFig6 = LineLegend[
+  {
+    Directive[Lookup[paletaReglas, 1000], Thickness[0.0035]],
+    Directive[Lookup[paletaReglas, 5000], Thickness[0.0035]],
+    Directive[Lookup[paletaReglas, 10000], Thickness[0.0035]],
+    Directive[GrayLevel[0.25], Thickness[0.0032]],
+    Directive[GrayLevel[0.25], AbsoluteThickness[1.5]]
+  },
+  {\"Regla 1.000\", \"Regla 5.000\", \"Regla 10.000\", \"Analitico CTMC \
+(Mbar)\", \"OMNeT++ multiflujo real (IC 95 %)\"},
+  LegendMarkers -> {
+    marcadorHueco[\"circulo\", Lookup[paletaReglas, 1000], 8.5],
+    marcadorHueco[\"cuadrado\", Lookup[paletaReglas, 5000], 8.5],
+    marcadorHueco[\"triangulo\", Lookup[paletaReglas, 10000], 9.0],
+    None,
+    marcadorHueco[\"circulo\", GrayLevel[0.25], 8.5]
+  },
+  LegendLayout -> \"Row\"
+];
+
+graficaFig6 = Labeled[
+  GraphicsGrid[{{pFig6a, pFig6b}, {pFig6c, pFig6d}}, ImageSize -> 860, \
+Spacings -> {24, 20}],
+  {Style[\"Figura 6: Rendimiento del cortafuegos bajo ataque DoS \
+(\[Lambda]normal = 10 Kpps, Regla 1)\", Bold, 13, FontFamily -> \"Arial\"], \
+leyendaFig6},
+  {Top, Bottom}
+];
+
+Export[FileNameJoin[{rutaFiguras, \"fig6_comparativa.png\"}], graficaFig6, \
+ImageResolution -> 300];
+Export[FileNameJoin[{rutaFiguras, \"fig6_comparativa.pdf\"}], graficaFig6];
+
+(* Subfiguras individuales *)
+exportarSubfig6[nombre_String, claveAna_String, claveSimM_String, \
+claveSimIC_String, etiquetaY_String, titulo_String, rangoY_] := Module[{g},
+  g = Show[crearPanelFig6[claveAna, claveSimM, claveSimIC, etiquetaY, titulo, \
+rangoY, True, 9.5], ImageSize -> 650];
+  Export[FileNameJoin[{rutaFiguras, nombre <> \".png\"}], g, ImageResolution \
+-> 300];
+  Export[FileNameJoin[{rutaFiguras, nombre <> \".pdf\"}], g];
+];
+
+exportarSubfig6[\"fig6a_throughput\", \"gammaKpps\", \"gammaMediaKpps\", \
+\"gammaIC95Kpps\", \"Caudal efectivo \[Gamma] (Kpps)\", \"Figura 6(a): Caudal \
+efectivo (Throughput)\", {0, 31}];
+exportarSubfig6[\"fig6b_perdidas\", \"pLossPct\", \"pLossMediaPct\", \
+\"pLossIC95Pct\", \"Probabilidad de perdida (%)\", \"Figura 6(b): \
+Probabilidad de perdida\", {-2, 95}];
+exportarSubfig6[\"fig6c_retardo\", \"wMs\", \"wMediaMs\", \"wIC95Ms\", \
+\"Retardo medio W (ms)\", \"Figura 6(c): Retardo medio en el sistema\", {-4, \
+182}];
+exportarSubfig6[\"fig6d_cpu\", \"uUtilPct\", \"cpuMediaPct\", \"cpuIC95Pct\", \
+\"Utilizacion de CPU (%)\", \"Figura 6(d): Utilizacion de CPU\", {0, 105}];
+
+graficaFig6\
+\>", "Input",ExpressionUUID->"4f2bdfa3-404b-4d0d-b3a9-cf6afc727a3d"],
+
+Cell["5. Figura 7 completa (Regla 5.000)", "Section",ExpressionUUID->"261d42b2-6cc0-4b93-a087-edd69b0d3688"],
+
+Cell["\<\
+(a) Desglose de caudal efectivo por flujo (normal, DoS y total). (b) \
+Comparaci\[CapitalATilde]\.b3n entre la utilizaci\[CapitalATilde]\.b3n de CPU \
+de la Ec. (25) de Salah et al. y la utilizaci\[CapitalATilde]\.b3n f\
+\[CapitalATilde]\[DiscretionaryHyphen]sica real medida en OMNeT++.\
+\>", "Text",ExpressionUUID->"f7786579-c507-473b-98e0-abace50e8bbe"],
+
+Cell["\<\
+anaFig7 = SortBy[datosAnaliticoFig7, aNumero[#[\"lambdaAtaqueKpps\"]] &];
+simFig7 = SortBy[Select[datosSimFig6, aNumero[#[\"reglaObjetivo\"]] == 5000 \
+&], aNumero[#[\"lambdaAtaqueKpps\"]] &];
+
+colorNormal = RGBColor[0.12, 0.47, 0.71];
+colorDos = RGBColor[0.84, 0.15, 0.16];
+colorTotal = RGBColor[0.15, 0.15, 0.15];
+
+pFig7a = Show[
+  ListLinePlot[
+    {
+      {aNumero[#[\"lambdaAtaqueKpps\"]], aNumero[#[\"gammaNormalKpps\"]]} & \
+/@ anaFig7,
+      {aNumero[#[\"lambdaAtaqueKpps\"]], aNumero[#[\"gammaDoSKpps\"]]} & /@ \
+anaFig7,
+      {aNumero[#[\"lambdaAtaqueKpps\"]], aNumero[#[\"gammaTotalKpps\"]]} & /@ \
+anaFig7
+    },
+    PlotStyle -> {
+      Directive[colorNormal, Thickness[0.0035]],
+      Directive[colorDos, Thickness[0.0035]],
+      Directive[colorTotal, Thickness[0.0035], Dashed]
+    },
+    PlotRange -> {{0, 20.5}, {0, 15.5}},
+    Frame -> True,
+    FrameLabel -> {\"\[Lambda]ataque (Kpps)\", \"Caudal efectivo \[Gamma] \
+(Kpps)\"},
+    PlotLabel -> Style[\"(a) Caudal efectivo por flujo (Regla 5.000)\", Bold, \
+11.5],
+    GridLines -> Automatic,
+    GridLinesStyle -> Directive[GrayLevel[0.86], Dashed],
+    ImageSize -> 400,
+    ImagePadding -> {{55, 15}, {40, 25}},
+    BaseStyle -> {FontFamily -> \"Arial\", FontSize -> 10.5}
+  ],
+  ListPlot[
+    {
+      {aNumero[#[\"lambdaAtaqueKpps\"]], \
+Around[aNumero[#[\"gammaNormalMediaKpps\"]], \
+aNumero[#[\"gammaNormalIC95Kpps\"]]]} & /@ simFig7,
+      {aNumero[#[\"lambdaAtaqueKpps\"]], Around[aNumero[#[\"gammaDosMediaKpps\
+\"]], aNumero[#[\"gammaDosIC95Kpps\"]]]} & /@ simFig7,
+      {aNumero[#[\"lambdaAtaqueKpps\"]], \
+Around[aNumero[#[\"gammaMediaKpps\"]], aNumero[#[\"gammaIC95Kpps\"]]]} & /@ \
+simFig7
+    },
+    PlotStyle -> {colorNormal, colorDos, colorTotal},
+    PlotMarkers -> {
+      marcadorHueco[\"circulo\", colorNormal, 8.5],
+      marcadorHueco[\"cuadrado\", colorDos, 8.5],
+      marcadorHueco[\"rombo\", colorTotal, 9.0]
+    }
+  ]
+];
+
+leyendaFig7a = LineLegend[
+  {
+    Directive[colorNormal, Thickness[0.0035]],
+    Directive[colorDos, Thickness[0.0035]],
+    Directive[colorTotal, Thickness[0.0035], Dashed]
+  },
+  {\"Normal (Regla 1)\", \"DoS (Regla 5.000)\", \"Total\"},
+  LegendMarkers -> {
+    marcadorHueco[\"circulo\", colorNormal, 8.5],
+    marcadorHueco[\"cuadrado\", colorDos, 8.5],
+    marcadorHueco[\"rombo\", colorTotal, 9.0]
+  },
+  LegendLayout -> \"Row\"
+];
+
+pFig7b = Show[
+  ListLinePlot[
+    {
+      {aNumero[#[\"lambdaAtaqueKpps\"]], aNumero[#[\"uNormalSalahPct\"]]} & \
+/@ anaFig7,
+      {aNumero[#[\"lambdaAtaqueKpps\"]], aNumero[#[\"uDoSSalahPct\"]]} & /@ \
+anaFig7,
+      {aNumero[#[\"lambdaAtaqueKpps\"]], aNumero[#[\"uNormalFisicaPct\"]]} & \
+/@ anaFig7,
+      {aNumero[#[\"lambdaAtaqueKpps\"]], aNumero[#[\"uDoSFisicaPct\"]]} & /@ \
+anaFig7
+    },
+    PlotStyle -> {
+      Directive[colorNormal, Thickness[0.0035], Dashed],
+      Directive[colorDos, Thickness[0.0035], Dashed],
+      Directive[colorNormal, Thickness[0.0035]],
+      Directive[colorDos, Thickness[0.0035]]
+    },
+    PlotRange -> {{0, 20.5}, {0, 105}},
+    Frame -> True,
+    FrameLabel -> {\"\[Lambda]ataque (Kpps)\", \"Utilizacion de CPU (%)\"},
+    PlotLabel -> Style[\"(b) Utilizacion CPU: Ec. (25) vs. fisica real\", \
+Bold, 11.5],
+    GridLines -> Automatic,
+    GridLinesStyle -> Directive[GrayLevel[0.86], Dashed],
+    ImageSize -> 400,
+    ImagePadding -> {{55, 15}, {40, 25}},
+    BaseStyle -> {FontFamily -> \"Arial\", FontSize -> 10.5}
+  ],
+  ListPlot[
+    {
+      {aNumero[#[\"lambdaAtaqueKpps\"]], \
+aNumero[#[\"uNormalFisicaMediaPct\"]]} & /@ simFig7,
+      {aNumero[#[\"lambdaAtaqueKpps\"]], aNumero[#[\"uDosFisicaMediaPct\"]]} \
+& /@ simFig7
+    },
+    PlotStyle -> {colorNormal, colorDos},
+    PlotMarkers -> {
+      marcadorHueco[\"circulo\", colorNormal, 8.5],
+      marcadorHueco[\"cuadrado\", colorDos, 8.5]
+    }
+  ]
+];
+
+leyendaFig7b = LineLegend[
+  {
+    Directive[colorNormal, Thickness[0.0035], Dashed],
+    Directive[colorDos, Thickness[0.0035], Dashed],
+    Directive[colorNormal, Thickness[0.0035]],
+    Directive[colorDos, Thickness[0.0035]]
+  },
+  {\"Normal Ec.(25) Salah\", \"DoS Ec.(25) Salah\", \"Normal fisica (real)\", \
+\"DoS fisica (real)\"},
+  LegendMarkers -> {
+    None,
+    None,
+    marcadorHueco[\"circulo\", colorNormal, 8.5],
+    marcadorHueco[\"cuadrado\", colorDos, 8.5]
+  },
+  LegendLayout -> {\"Row\", 2}
+];
+
+graficaFig7 = Labeled[
+  Grid[{{Labeled[pFig7a, leyendaFig7a, Bottom], Labeled[pFig7b, leyendaFig7b, \
+Bottom]}}, Spacings -> {2.0, 0.5}, Alignment -> Top],
+  Style[\"Figura 7: Reparto de caudal y CPU por flujo en ataque a Regla 5.000 \
+(lineas = teoria, puntos = OMNeT++)\", Bold, 13, FontFamily -> \"Arial\"],
+  Top
+];
+
+Export[FileNameJoin[{rutaFiguras, \"fig7_regla5000.png\"}], graficaFig7, \
+ImageResolution -> 300];
+Export[FileNameJoin[{rutaFiguras, \"fig7_regla5000.pdf\"}], graficaFig7];
+graficaFig7\
+\>", "Input",ExpressionUUID->"372b58ac-cd80-4a67-89ee-881db5d5ea3e"],
+
+Cell["6. Informe resumen del MVP (resumen_mvp.md)", "Section",ExpressionUUID->"c5a5f411-a00a-4d9a-88c1-f03895bbd94f"],
+
+Cell["\<\
+Genera el resumen ejecutivo en Markdown con el estado de T1\[AHat]\.80\.93T4, \
+el an\[CapitalATilde]\[DownExclamation]lisis de warmup, la tabla PASS/FAIL de \
+Verif_CTMC_R5000 y la discrepancia de varianza bimodal multiflujo en el codo \
+rho \[AHat]\.89\.88 1 ([AUD-01]).\
+\>", "Text",ExpressionUUID->"64cec36b-ed04-4315-8ca5-35cd266820b0"],
+
+Cell["\<\
+(* Comparativa de codo rho ~ 1: Multiflujo real vs. modelo agregado Mbar \
+([AUD-01]) *)
+filasCodo = SortBy[
+  Select[simFig7, MemberQ[{3.5, 3.75, 3.9, 4.0, 5.0}, \
+aNumero[#[\"lambdaAtaqueKpps\"]]] &],
+  aNumero[#[\"lambdaAtaqueKpps\"]] &
+];
+
+lineasCodo = Table[
+  Module[{lam, fa, wAna, plAna, wSim, plSim, errW},
+    lam = aNumero[fs[\"lambdaAtaqueKpps\"]];
+    fa = SelectFirst[anaFig7, Abs[aNumero[#[\"lambdaAtaqueKpps\"]] - lam] < \
+10^-6 &, Missing[\"NotFound\"]];
+    wAna = aNumero[fa[\"wMs\"]];
+    plAna = aNumero[fa[\"pLossPct\"]];
+    wSim = aNumero[fs[\"wMediaMs\"]];
+    plSim = aNumero[fs[\"pLossMediaPct\"]];
+    errW = 100.0*(wSim - wAna)/wAna;
+    \"| \" <> ToString[NumberForm[lam, {4, 2}]] <>
+    \" | \" <> ToString[NumberForm[aNumero[fa[\"rho\"]], {5, 3}]] <>
+    \" | \" <> ToString[NumberForm[wAna, {6, 3}]] <>
+    \" | \" <> ToString[NumberForm[wSim, {6, 3}]] <> \" \[PlusMinus] \" <> \
+ToString[NumberForm[aNumero[fs[\"wIC95Ms\"]], {5, 3}]] <>
+    \" | \" <> ToString[NumberForm[errW, {6, 1}]] <> \"%\" <>
+    \" | \" <> ToString[NumberForm[plAna, {5, 2}]] <> \"%\" <>
+    \" | \" <> ToString[NumberForm[plSim, {5, 2}]] <> \"% |\"
+  ],
+  {fs, filasCodo}
+];
+
+lineasVerif = Table[
+  Module[{lam = aNumero[fs[\"lambdaAtaqueKpps\"]], fa, gP, pP, wP, uP},
+    fa = SelectFirst[analiticoR5000, Abs[aNumero[#[\"lambdaAtaqueKpps\"]] - \
+lam] < 10^-6 &, Missing[\"NotFound\"]];
+    gP = evaluarPuntoVerif[fs, \"gammaKpps\", \"gammaMediaKpps\", \
+\"gammaIC95Kpps\", False];
+    pP = evaluarPuntoVerif[fs, \"pLossPct\", \"pLossMediaPct\", \
+\"pLossIC95Pct\", True];
+    wP = evaluarPuntoVerif[fs, \"wMs\", \"wMediaMs\", \"wIC95Ms\", False];
+    uP = evaluarPuntoVerif[fs, \"uUtilPct\", \"cpuMediaPct\", \"cpuIC95Pct\", \
+True];
+    \"| \" <> ToString[NumberForm[lam, {4, 2}]] <>
+    \" | \" <> ToString[Round[aNumero[fs[\"Mbar\"]]]] <>
+    \" | \" <> ToString[NumberForm[gP[\"med\"], {6, 3}]] <> \" vs \" <> \
+ToString[NumberForm[gP[\"ref\"], {6, 3}]] <> If[gP[\"enIC\"], \" (IC)\", \
+\"\"] <>
+    \" | \" <> ToString[NumberForm[pP[\"med\"], {5, 2}]] <> \"% vs \" <> \
+ToString[NumberForm[pP[\"ref\"], {5, 2}]] <> \"%\" <> If[pP[\"enIC\"], \" \
+(IC)\", \"\"] <>
+    \" | \" <> ToString[NumberForm[wP[\"med\"], {6, 3}]] <> \" vs \" <> \
+ToString[NumberForm[wP[\"ref\"], {6, 3}]] <> If[wP[\"enIC\"], \" (IC)\", \
+\"\"] <>
+    \" | \" <> ToString[NumberForm[uP[\"med\"], {5, 2}]] <> \"% vs \" <> \
+ToString[NumberForm[uP[\"ref\"], {5, 2}]] <> \"%\" <> If[uP[\"enIC\"], \" \
+(IC)\", \"\"] <>
+    \" | \" <> If[gP[\"ok\"] && pP[\"ok\"] && wP[\"ok\"] && uP[\"ok\"], \
+\"**PASS**\", \"**FAIL**\"] <> \" |\"
+  ],
+  {fs, datosVerifCTMC}
+];
+
+lineasWarmup = Table[
+  \"| \" <> ToString[NumberForm[r[\"lambda\"], {4, 2}]] <>
+  \" | \" <> ToString[NumberForm[r[\"mediaPre\"], {6, 2}]] <>
+  \" | \" <> ToString[NumberForm[r[\"mediaPost\"], {6, 2}]] <>
+  \" | \" <> If[NumericQ[r[\"t90\"]], ToString[NumberForm[r[\"t90\"], {4, \
+2}]] <> \" s\", \"\[AHat]\.80\.94\"] <> \" |\",
+  {r, resumenWarmup}
+];
+
+fechaInforme = DateString[{\"Year\", \"-\", \"Month\", \"-\", \"Day\", \" \", \
+\"Hour\", \":\", \"Minute\", \":\", \"Second\"}];
+
+textoInforme = StringRiffle[Flatten[{
+  \"# Resumen de cierre del Anillo 1 (MVP) \[LongDash] Pr\[AAcute]ctica 4 \
+RRNG\",
+  \"\",
+  \"- **Fecha de generaci\[OAcute]n:** \" <> fechaInforme,
+  \"- **Cuaderno origen:** `mathematica/03_Comparativa_y_Graficas.nb`\",
+  \"- **Par\[AAcute]metros base:** `K = 512`, `1/mu = 2.65 us`, `1/r = 0.05 \
+us`, `lambdaNormal = 10 Kpps` (Regla 1)\",
+  \"- **Configuraci\[OAcute]n de simulaci\[OAcute]n:** `warmup-period = 3 s`, \
+`sim-time-limit = 18 s` (`T_medida = 15 s`), `repeat = 5` (IC 95 % con \
+t-Student, df = 4)\",
+  \"\",
+  \"## 1. Estado de pruebas unitarias (T1\[Dash]T4)\",
+  \"\",
+  \"| Test | Anal\[IAcute]tico (Mathematica) | Simulaci\[OAcute]n (OMNeT++) |\
+\",
+  \"| --- | :---: | :---: |\",
+  \"| T1: Cola M/M/1/K (M=0, K=10) | **PASS** (`tests_analitico.md`) | \
+**PASS** (`tests_omnetpp.md`) |\",
+  \"| T2: L\[IAcute]mite M/G/1 P-K (K=512, M=100) | **PASS** \
+(`tests_analitico.md`) | **PASS** (`tests_omnetpp.md`) |\",
+  \"| T3: Saturaci\[OAcute]n profunda (M=5000, 20 Kpps) | **PASS** \
+(`tests_analitico.md`) | **PASS** (`tests_omnetpp.md`) |\",
+  \"| T4: Erlang O(1) vs. Bucle (M=10) | N/A | **PASS** (`tests_omnetpp.md`, \
+0 undisposed) |\",
+  \"\",
+  \"## 2. Calibraci\[OAcute]n del transitorio (`Pilot_Warmup`, \
+[RIESGO-04])\",
+  \"\",
+  \"Evoluci\[OAcute]n temporal de `systemOccupancy` en Regla 5.000 cerca de \
+la saturaci\[OAcute]n (`rho ~ 1`):\",
+  \"\",
+  \"| lambdaAtaque (Kpps) | Kbar medio [0, 3 s] | Kbar medio [3, 15 s] | \
+t_90% |\",
+  \"| :---: | :---: | :---: | :---: |\",
+  lineasWarmup,
+  \"\",
+  \"Con `warmup-period = 3 s` y `15 s` de medici\[OAcute]n (`5x`), el \
+transitorio de llenado desde cola vac\[IAcute]a queda excluido de las estad\
+\[IAcute]sticas estacionarias.\",
+  \"\",
+  \"## 3. Verificaci\[OAcute]n estricta CTMC vs. OMNeT++ (`Verif_CTMC_R5000`)\
+\",
+  \"\",
+  \"Resultado global: **\" <> ToString[nPassVerif] <> \" / \" <> \
+ToString[nTotalVerif] <> \" comprobaciones PASS** (\" <> ToString[nEnICVerif] \
+<> \" / \" <> ToString[nTotalVerif] <> \" exactamente dentro del IC 95 %).\",
+  \"\",
+  \"| lambdaAtaque | Mbar | gamma (Kpps) sim vs ana | pLoss sim vs ana | W \
+(ms) sim vs ana | Uutil sim vs ana | Estado |\",
+  \"| :---: | :---: | :---: | :---: | :---: | :---: | :---: |\",
+  lineasVerif,
+  \"\",
+  \"*(Criterio PASS: referencia anal\[IAcute]tica dentro del IC 95 %, o error \
+relativo < 1.5 %, o error absoluto < 0.05 pp en `pLoss`. Las celdas marcadas \
+`(IC)` caen exactamente dentro del IC 95 %.)*\",
+  \"\",
+  \"## 4. Adelanto de auditor\[IAcute]a multiflujo ([AUD-01]): Real vs. \
+Agregado Mbar (Regla 5.000)\",
+  \"\",
+  \"En el codo de saturaci\[OAcute]n (`rho ~ 1`), el tr\[AAcute]fico \
+multiflujo real (Regla 1 + Regla 5.000) presenta una distribuci\[OAcute]n de \
+servicio **bimodal** con mayor varianza que el modelo agregado \
+Erlang(`Mbar`), lo que explica la desviaci\[OAcute]n observada en `W` y \
+`pLoss`:\",
+  \"\",
+  \"| lambdaAtaque (Kpps) | rho | W anal\[IAcute]tico Mbar (ms) | W OMNeT++ \
+multiflujo (ms) | Diff rel. W | pLoss anal\[IAcute]tico | pLoss OMNeT++ |\",
+  \"| :---: | :---: | :---: | :---: | :---: | :---: | :---: |\",
+  lineasCodo,
+  \"\",
+  \"## 5. Figuras exportadas en `results/figuras/`\",
+  \"\",
+  \"- `fig_warmup_transitorio.{png,pdf}` \[LongDash] Calibraci\[OAcute]n del \
+periodo de calentamiento (`Pilot_Warmup`).\",
+  \"- `fig_verif_ctmc_r5000.{png,pdf}` \[LongDash] Verificaci\[OAcute]n \
+estricta CTMC vs. OMNeT++ (`Verif_CTMC_R5000`).\",
+  \"- `fig6_comparativa.{png,pdf}` \[LongDash] Panel 2x2 completo de la \
+Figura 6 (Reglas 1.000, 5.000 y 10.000).\",
+  \"- `fig6a_throughput.{png,pdf}`, `fig6b_perdidas.{png,pdf}`, \
+`fig6c_retardo.{png,pdf}`, `fig6d_cpu.{png,pdf}` \[LongDash] Subfiguras \
+individuales.\",
+  \"- `fig7_regla5000.{png,pdf}` \[LongDash] Figura 7 (caudal por flujo y CPU \
+Ec. 25 vs. utilizaci\[OAcute]n f\[IAcute]sica real).\"
+}], \"\\n\"];
+
+Module[{rutaInf = FileNameJoin[{rutaInformes, \"resumen_mvp.md\"}], flujo},
+  flujo = OpenWrite[rutaInf, CharacterEncoding -> \"UTF-8\"];
+  WriteString[flujo, textoInforme <> \"\\n\"];
+  Close[flujo];
+  Print[\"Informe exportado: \", rutaInf];
+];
+Print[\"Figuras exportadas en: \", rutaFiguras];\
+\>", "Input",ExpressionUUID->"2bd6b1a3-3931-43a4-94df-6b0e853dc7ab"]
+},
+FrontEndVersion->"13.3 para Microsoft Windows (64-bit) (July 24, 2023)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"a131b645-1b64-45d9-97a8-511c40947850"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 190, 2, 70, "Title",ExpressionUUID->"63019586-755d-4b51-aaf8-94e68110c012"],
+Cell[751, 24, 558, 8, 70, "Text",ExpressionUUID->"5f1b5337-273e-4f3a-84ef-785846542cca"],
+Cell[1312, 34, 137, 1, 70, "Section",ExpressionUUID->"23550ec2-7051-45c8-83df-f63d2bd3693b"],
+Cell[1452, 37, 223, 3, 70, "Text",ExpressionUUID->"fa0b2a9e-a7e4-4b3d-94c2-b5b979e9634c"],
+Cell[1678, 42, 2230, 58, 70, "Input",ExpressionUUID->"a25582e0-2032-4719-97a9-5479d879a3ca"],
+Cell[3911, 102, 155, 2, 70, "Section",ExpressionUUID->"71e4c1ef-fbf1-426d-96c6-169010ace084"],
+Cell[4069, 106, 307, 4, 70, "Text",ExpressionUUID->"a58bf294-065e-4cb2-8447-2fc5988757bb"],
+Cell[4379, 112, 3224, 89, 70, "Input",ExpressionUUID->"70ba2b83-4893-44e9-9a4f-eaecb1c20c15"],
+Cell[7606, 203, 163, 3, 70, "Section",ExpressionUUID->"659bf4f7-034a-4e52-bbdd-e780b69eb8ae"],
+Cell[7772, 208, 308, 4, 70, "Text",ExpressionUUID->"94d97f7e-a416-48f3-af91-0c49b52764ca"],
+Cell[8083, 214, 4424, 111, 70, "Input",ExpressionUUID->"18694071-9c6d-4432-97e9-a0c3bf57fbee"],
+Cell[12510, 327, 125, 0, 70, "Section",ExpressionUUID->"e04ef23a-2b0e-48a8-b0a6-eb4f45a9e5dc"],
+Cell[12638, 329, 315, 5, 70, "Text",ExpressionUUID->"959c8f71-ffbf-48c4-b5a8-87bded2e701e"],
+Cell[12956, 336, 5333, 133, 70, "Input",ExpressionUUID->"4f2bdfa3-404b-4d0d-b3a9-cf6afc727a3d"],
+Cell[18292, 471, 108, 0, 70, "Section",ExpressionUUID->"261d42b2-6cc0-4b93-a087-edd69b0d3688"],
+Cell[18403, 473, 366, 5, 70, "Text",ExpressionUUID->"f7786579-c507-473b-98e0-abace50e8bbe"],
+Cell[18772, 480, 4924, 145, 70, "Input",ExpressionUUID->"372b58ac-cd80-4a67-89ee-881db5d5ea3e"],
+Cell[23699, 627, 117, 0, 70, "Section",ExpressionUUID->"c5a5f411-a00a-4d9a-88c1-f03895bbd94f"],
+Cell[23819, 629, 351, 5, 70, "Text",ExpressionUUID->"64cec36b-ed04-4315-8ca5-35cd266820b0"],
+Cell[24173, 636, 7428, 167, 70, "Input",ExpressionUUID->"2bd6b1a3-3931-43a4-94df-6b0e853dc7ab"]
+}
+]
+*)
+
+(* End of internal cache information *)

@@ -5,6 +5,8 @@ omnetpp/Makefile
 omnetpp/FirewallSim
 omnetpp/FirewallSim_dbg
 omnetpp/.settings/
+omnetpp/.qtenvrc
+omnetpp/*.anf
 omnetpp/*_m.cc
 omnetpp/*_m.h
 *.o
